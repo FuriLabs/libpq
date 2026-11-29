@@ -16,7 +16,7 @@ TARGET_PQDBUS = pqdbus
 PREFIX ?= /usr
 TRIPLET ?= $(shell $(CC) -dumpmachine)
 
-.PHONY: all clean install compile-schemas
+.PHONY: all clean install uninstall compile-schemas
 
 all: $(TARGET_LIBPQ) $(TARGET_PQCLI) $(TARGET_PQDBUS)
 
@@ -42,6 +42,15 @@ install: all
 	install -m 0644 $(HEADERS) $(DESTDIR)$(PREFIX)/include/
 	install -d $(DESTDIR)$(PREFIX)/share/glib-2.0/schemas/
 	install -m 0644 data/io.furios.pq.gschema.xml $(DESTDIR)$(PREFIX)/share/glib-2.0/schemas/io.furios.pq.gschema.xml
+
+uninstall:
+	rm -f $(DESTDIR)$(PREFIX)/bin/$(TARGET_PQCLI)
+	rm -f $(DESTDIR)$(PREFIX)/libexec/$(TARGET_PQDBUS)
+	rm -f $(DESTDIR)$(PREFIX)/lib/systemd/user/pqdbus.service
+	rm -f $(DESTDIR)$(PREFIX)/lib/$(TRIPLET)/$(TARGET_LIBPQ)
+	rm -f $(DESTDIR)$(PREFIX)/include/pq.h
+	rm -f $(DESTDIR)$(PREFIX)/share/glib-2.0/schemas/io.furios.pq.gschema.xml
+	glib-compile-schemas $(DESTDIR)$(PREFIX)/share/glib-2.0/schemas/
 
 compile-schemas:
 	glib-compile-schemas $(DESTDIR)$(PREFIX)/share/glib-2.0/schemas/
