@@ -3,8 +3,8 @@
   <schema id="io.furios.pq" path="/io/furios/pq/">
     <key name="pq-mode" type="i">
       <default>0</default>
-      <summary>PQ Mode</summary>
-      <description>The PQ mode setting.</description>
+      <summary>MediaTek Picture Quality mode</summary>
+      <description>MediaTek Picture Quality mode setting.</description>
     </key>
     <key name="blue-light" type="i">
       <default>0</default>
@@ -93,13 +93,13 @@
     </key>
     <key name="global-pq-switch" type="i">
       <default>0</default>
-      <summary>Global PQ switch</summary>
-      <description>The global PQ switch setting.</description>
+      <summary>MediaTek Picture Quality global switch</summary>
+      <description>MediaTek Picture Quality global switch setting.</description>
     </key>
     <key name="global-pq-strength" type="i">
       <default>0</default>
-      <summary>Global PQ Strength</summary>
-      <description>The global PQ strength setting.</description>
+      <summary>MediaTek Picture Quality global strength</summary>
+      <description>MediaTek Picture Quality global strength setting.</description>
     </key>
   </schema>
 </schemalist>
