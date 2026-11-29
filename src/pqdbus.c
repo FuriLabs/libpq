@@ -71,6 +71,7 @@ static const gchar introspection_xml[] =
 typedef struct {
     PQContext *pq_ctx;
     GSettings *settings;
+    const char *pq_keys[20];
 } ServiceContext;
 
 static void
@@ -116,7 +117,139 @@ init_service_context(void)
         return NULL;
     }
 
+    static const char *keys[] = {
+        "pq-mode",
+        "blue-light",
+        "blue-light-strength",
+        "chameleon",
+        "chameleon-strength",
+        "gamma-index",
+        "display-color",
+        "content-color",
+        "content-color-video",
+        "sharpness",
+        "dynamic-contrast",
+        "dynamic-sharpness",
+        "display-ccorr",
+        "display-gamma",
+        "display-over-drive",
+        "iso-adaptive-sharpness",
+        "ultra-resolution",
+        "video-hdr",
+        "global-pq-switch",
+        "global-pq-strength"
+    };
+
+    for (int i = 0; i < 20; i++) {
+        ctx->pq_keys[i] = keys[i];
+    }
+
     return ctx;
+}
+
+static void
+pq_apply_setting(ServiceContext *app_settings,
+                 int i,
+                 int mode,
+                 GSettings *settings)
+{
+    switch (i + 1) {
+        case 1:
+            pq_set_pq_mode_hidl(app_settings->pq_ctx->client, mode, 5 /* step */, settings);
+            break;
+        case 2:
+            pq_enable_blue_light_hidl(app_settings->pq_ctx->client, mode, 5 /* step */, settings);
+            break;
+        case 3:
+            pq_set_blue_light_strength_hidl(app_settings->pq_ctx->client, mode, 5 /* step */, settings);
+            break;
+        case 4:
+            pq_enable_chameleon_hidl(app_settings->pq_ctx->client, mode, 5 /* step */, settings);
+            break;
+        case 5:
+            pq_set_chameleon_strength_hidl(app_settings->pq_ctx->client, mode, 5 /* step */, settings);
+            break;
+        case 6:
+            pq_set_gamma_index_hidl(app_settings->pq_ctx->client, mode, 5 /* step */, settings);
+            break;
+        case 7:
+            pq_set_feature_display_color_hidl(app_settings->pq_ctx->client, mode, settings);
+            break;
+        case 8:
+            pq_set_feature_content_color_hidl(app_settings->pq_ctx->client, mode, settings);
+            break;
+        case 9:
+            pq_set_feature_content_color_video_hidl(app_settings->pq_ctx->client, mode, settings);
+            break;
+        case 10:
+            pq_set_feature_sharpness_hidl(app_settings->pq_ctx->client, mode, settings);
+            break;
+        case 11:
+            pq_set_feature_dynamic_contrast_hidl(app_settings->pq_ctx->client, mode, settings);
+            break;
+        case 12:
+            pq_set_feature_dynamic_sharpness_hidl(app_settings->pq_ctx->client, mode, settings);
+            break;
+        case 13:
+            pq_set_feature_display_ccorr_hidl(app_settings->pq_ctx->client, mode, settings);
+            break;
+        case 14:
+            pq_set_feature_display_gamma_hidl(app_settings->pq_ctx->client, mode, settings);
+            break;
+        case 15:
+            pq_set_feature_display_over_drive_hidl(app_settings->pq_ctx->client, mode, settings);
+            break;
+        case 16:
+            pq_set_feature_iso_adaptive_sharpness_hidl(app_settings->pq_ctx->client, mode, settings);
+            break;
+        case 17:
+            pq_set_feature_ultra_resolution_hidl(app_settings->pq_ctx->client, mode, settings);
+            break;
+        case 18:
+            pq_set_feature_video_hdr_hidl(app_settings->pq_ctx->client, mode, settings);
+            break;
+        case 19:
+            pq_set_global_pq_switch_hidl(app_settings->pq_ctx->client, mode, settings);
+            break;
+        case 20:
+            pq_set_global_pq_strength_hidl(app_settings->pq_ctx->client, mode, settings);
+            break;
+    }
+}
+
+static void
+pq_gsettings_init(ServiceContext *app_settings)
+{
+    if (!app_settings->settings) {
+        fprintf(stderr, "Failed to initialize GSettings\n");
+        return;
+    }
+
+    for (int i = 0; i < 20; i++) {
+        int mode = g_settings_get_int(app_settings->settings, app_settings->pq_keys[i]);
+        g_debug("Setting %s to %d", app_settings->pq_keys[i], mode);
+        pq_apply_setting(app_settings, i, mode, NULL);
+    }
+}
+
+static void
+on_pq_setting_changed(GSettings *settings,
+                      gchar *key,
+                      gpointer data)
+{
+    ServiceContext *ctx = (ServiceContext*)data;
+
+    for (int i = 0; i < 20; i++) {
+        if (g_strcmp0(key, ctx->pq_keys[i]) != 0)
+            continue;
+
+        int mode = g_settings_get_int(settings, key);
+        g_debug("Setting %s to %d", key, mode);
+
+        /* Apply the value without writing it back to GSettings. */
+        pq_apply_setting(ctx, i, mode, NULL);
+        break;
+    }
 }
 
 static void
@@ -189,14 +322,13 @@ on_bus_acquired(GDBusConnection* connection,
     ServiceContext* service_ctx = ((gpointer*)user_data)[1];
     GError* error = NULL;
 
-    g_dbus_connection_register_object(
-        connection,
-        "/io/FuriOS/PQ",
-        introspection_data->interfaces[0],
-        &interface_vtable,
-        service_ctx,
-        NULL,
-        &error);
+    g_dbus_connection_register_object(connection,
+                                      "/io/FuriOS/PQ",
+                                      introspection_data->interfaces[0],
+                                      &interface_vtable,
+                                      service_ctx,
+                                      NULL,
+                                      &error);
 
     if (error) {
         g_printerr("Error registering object: %s\n", error->message);
@@ -244,6 +376,11 @@ main(int argc, char* argv[])
         return 1;
     }
 
+    g_signal_connect(service_ctx->settings, "changed",
+                     G_CALLBACK(on_pq_setting_changed), service_ctx);
+
+    pq_gsettings_init(service_ctx);
+
     gpointer user_data[] = {
         introspection_data,
         service_ctx,
@@ -253,15 +390,14 @@ main(int argc, char* argv[])
     loop = g_main_loop_new(NULL, FALSE);
     user_data[2] = loop;
 
-    owner_id = g_bus_own_name(
-        G_BUS_TYPE_SESSION,
-        "io.FuriOS.PQ",
-        G_BUS_NAME_OWNER_FLAGS_NONE,
-        on_bus_acquired,
-        on_name_acquired,
-        on_name_lost,
-        user_data,
-        NULL);
+    owner_id = g_bus_own_name(G_BUS_TYPE_SESSION,
+                              "io.FuriOS.PQ",
+                              G_BUS_NAME_OWNER_FLAGS_NONE,
+                              on_bus_acquired,
+                              on_name_acquired,
+                              on_name_lost,
+                              user_data,
+                              NULL);
 
     g_main_loop_run(loop);
 
