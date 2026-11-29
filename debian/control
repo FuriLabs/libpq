@@ -7,8 +7,6 @@ Build-Depends: debhelper-compat (= 13),
                make,
                libglib2.0-dev,
                libgbinder-dev,
-               libasound2-dev,
-               libandroid-properties-dev,
 Standards-Version: 4.7.2
 Vcs-Browser: https://github.com/furilabs/libpq
 Vcs-Git: https://github.com/furilabs/libpq.git
@@ -16,35 +14,38 @@ Vcs-Git: https://github.com/furilabs/libpq.git
 Package: libpq
 Architecture: any
 Conflicts: pq-gsettings
-Depends: ${misc:Depends}, ${shlibs:Depends},
+Depends: ${misc:Depends},
+         ${shlibs:Depends},
 Description: libpq
  MediaTek Picture Quality shared object
 
 Package: libpq-dev
 Architecture: any
 Depends: ${misc:Depends},
-          libpq (= ${binary:Version}),
+         libpq (= ${binary:Version}),
 Description: libpq-dev
  MediaTek Picture Quality development headers
 
 Package: pqcli
 Architecture: any
-Depends: ${misc:Depends}, ${shlibs:Depends},
-          libpq (= ${binary:Version}),
+Depends: ${misc:Depends},
+         ${shlibs:Depends},
+         libpq (= ${binary:Version}),
 Description: pqcli
  A cli tool to tweak MediaTek Picture Quality
 
-Package: gsd-adapter
-Architecture: any
-Depends: ${misc:Depends}, ${shlibs:Depends},
-          libpq (= ${binary:Version}),
-          furios-quirks-polkit,
-Description: gsd-adapter
- A service to handle device specific gsd functions
-
 Package: pqdbus
 Architecture: any
-Depends: ${misc:Depends}, ${shlibs:Depends},
-          libpq (= ${binary:Version}),
+Depends: ${misc:Depends},
+         ${shlibs:Depends},
+         libpq (= ${binary:Version}),
 Description: pqdbus
  MediaTek Picture Quality D-Bus service
+
+Package: gsd-adapter
+Architecture: any
+Depends: ${misc:Depends},
+Description: gsd-adapter
+ A service to handle device specific GSD functions.
+ .
+ This is a transitional package.
