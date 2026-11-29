@@ -44,7 +44,7 @@ init_app_settings()
     settings->main_loop = NULL;
     settings->pq_ctx = NULL;
 
-    settings->pq_ctx = init_pq_hidl();
+    settings->pq_ctx = pq_init_hidl();
     if (!settings->pq_ctx) {
         free(settings);
         return NULL;
@@ -121,9 +121,9 @@ on_night_light_enabled(GSettings *settings,
     g_debug("Current Night Light setting: %s", night_light_enabled ? "enabled" : "disabled");
 
     if (night_light_enabled)
-        enable_blue_light_hidl(app_settings->pq_ctx->client, 1, 5 /* step */, app_settings->settings_pq);
+        pq_enable_blue_light_hidl(app_settings->pq_ctx->client, 1, 5 /* step */, app_settings->settings_pq);
     else
-        enable_blue_light_hidl(app_settings->pq_ctx->client, 0, 5 /* step */, app_settings->settings_pq);
+        pq_enable_blue_light_hidl(app_settings->pq_ctx->client, 0, 5 /* step */, app_settings->settings_pq);
 }
 
 static void
@@ -147,7 +147,7 @@ on_night_light_temperature_changed(GSettings *settings,
         scaled_temperature = scaled_temperature * 0.3;
 
         g_debug("Night Light temperature mapped: %.0f", scaled_temperature);
-        set_blue_light_strength_hidl(app_settings->pq_ctx->client,
+        pq_set_blue_light_strength_hidl(app_settings->pq_ctx->client,
                                      (int)scaled_temperature,
                                      5 /* step */,
                                      app_settings->settings_pq);
@@ -334,64 +334,64 @@ pq_gsettings_init(AppSettings *app_settings)
 
         switch (i + 1) {
             case 1:
-                set_pq_mode_hidl(app_settings->pq_ctx->client, mode, 5 /* step */, app_settings->settings_pq);
+                pq_set_pq_mode_hidl(app_settings->pq_ctx->client, mode, 5 /* step */, app_settings->settings_pq);
                 break;
             case 2:
-                enable_blue_light_hidl(app_settings->pq_ctx->client, mode, 5 /* step */, app_settings->settings_pq);
+                pq_enable_blue_light_hidl(app_settings->pq_ctx->client, mode, 5 /* step */, app_settings->settings_pq);
                 break;
             case 3:
-                set_blue_light_strength_hidl(app_settings->pq_ctx->client, mode, 5 /* step */, app_settings->settings_pq);
+                pq_set_blue_light_strength_hidl(app_settings->pq_ctx->client, mode, 5 /* step */, app_settings->settings_pq);
                 break;
             case 4:
-                enable_chameleon_hidl(app_settings->pq_ctx->client, mode, 5 /* step */, app_settings->settings_pq);
+                pq_enable_chameleon_hidl(app_settings->pq_ctx->client, mode, 5 /* step */, app_settings->settings_pq);
                 break;
             case 5:
-                set_chameleon_strength_hidl(app_settings->pq_ctx->client, mode, 5 /* step */, app_settings->settings_pq);
+                pq_set_chameleon_strength_hidl(app_settings->pq_ctx->client, mode, 5 /* step */, app_settings->settings_pq);
                 break;
             case 6:
-                set_gamma_index_hidl(app_settings->pq_ctx->client, mode, 5 /* step */, app_settings->settings_pq);
+                pq_set_gamma_index_hidl(app_settings->pq_ctx->client, mode, 5 /* step */, app_settings->settings_pq);
                 break;
             case 7:
-                set_feature_display_color_hidl(app_settings->pq_ctx->client, mode, app_settings->settings_pq);
+                pq_set_feature_display_color_hidl(app_settings->pq_ctx->client, mode, app_settings->settings_pq);
                 break;
             case 8:
-                set_feature_content_color_hidl(app_settings->pq_ctx->client, mode, app_settings->settings_pq);
+                pq_set_feature_content_color_hidl(app_settings->pq_ctx->client, mode, app_settings->settings_pq);
                 break;
             case 9:
-                set_feature_content_color_video_hidl(app_settings->pq_ctx->client, mode, app_settings->settings_pq);
+                pq_set_feature_content_color_video_hidl(app_settings->pq_ctx->client, mode, app_settings->settings_pq);
                 break;
             case 10:
-                set_feature_sharpness_hidl(app_settings->pq_ctx->client, mode, app_settings->settings_pq);
+                pq_set_feature_sharpness_hidl(app_settings->pq_ctx->client, mode, app_settings->settings_pq);
                 break;
             case 11:
-                set_feature_dynamic_contrast_hidl(app_settings->pq_ctx->client, mode, app_settings->settings_pq);
+                pq_set_feature_dynamic_contrast_hidl(app_settings->pq_ctx->client, mode, app_settings->settings_pq);
                 break;
             case 12:
-                set_feature_dynamic_sharpness_hidl(app_settings->pq_ctx->client, mode, app_settings->settings_pq);
+                pq_set_feature_dynamic_sharpness_hidl(app_settings->pq_ctx->client, mode, app_settings->settings_pq);
                 break;
             case 13:
-                set_feature_display_ccorr_hidl(app_settings->pq_ctx->client, mode, app_settings->settings_pq);
+                pq_set_feature_display_ccorr_hidl(app_settings->pq_ctx->client, mode, app_settings->settings_pq);
                 break;
             case 14:
-                set_feature_display_gamma_hidl(app_settings->pq_ctx->client, mode, app_settings->settings_pq);
+                pq_set_feature_display_gamma_hidl(app_settings->pq_ctx->client, mode, app_settings->settings_pq);
                 break;
             case 15:
-                set_feature_display_over_drive_hidl(app_settings->pq_ctx->client, mode, app_settings->settings_pq);
+                pq_set_feature_display_over_drive_hidl(app_settings->pq_ctx->client, mode, app_settings->settings_pq);
                 break;
             case 16:
-                set_feature_iso_adaptive_sharpness_hidl(app_settings->pq_ctx->client, mode, app_settings->settings_pq);
+                pq_set_feature_iso_adaptive_sharpness_hidl(app_settings->pq_ctx->client, mode, app_settings->settings_pq);
                 break;
             case 17:
-                set_feature_ultra_resolution_hidl(app_settings->pq_ctx->client, mode, app_settings->settings_pq);
+                pq_set_feature_ultra_resolution_hidl(app_settings->pq_ctx->client, mode, app_settings->settings_pq);
                 break;
             case 18:
-                set_feature_video_hdr_hidl(app_settings->pq_ctx->client, mode, app_settings->settings_pq);
+                pq_set_feature_video_hdr_hidl(app_settings->pq_ctx->client, mode, app_settings->settings_pq);
                 break;
             case 19:
-                set_global_pq_switch_hidl(app_settings->pq_ctx->client, mode, app_settings->settings_pq);
+                pq_set_global_pq_switch_hidl(app_settings->pq_ctx->client, mode, app_settings->settings_pq);
                 break;
             case 20:
-                set_global_pq_strength_hidl(app_settings->pq_ctx->client, mode, app_settings->settings_pq);
+                pq_set_global_pq_strength_hidl(app_settings->pq_ctx->client, mode, app_settings->settings_pq);
                 break;
         }
     }
@@ -414,7 +414,7 @@ cleanup_app_settings(AppSettings *settings)
     if (settings->main_loop)
         g_main_loop_unref(settings->main_loop);
     if (settings->pq_ctx)
-        cleanup_pq_hidl(settings->pq_ctx);
+        pq_cleanup_hidl(settings->pq_ctx);
 
     free(settings);
 }

@@ -22,10 +22,11 @@ extern "C" {
  * @param capture The capture state to set (0 for mute, 1 for unmute).
  * @return 0 on success, negative error code on failure.
  */
-int set_capture_state(const char *card, const char *selem_name, int capture);
+int
+set_capture_state(const char *card, const char *selem_name, int capture);
 
 #ifdef __cplusplus
 }
 #endif
 
-#endif // ALSA_H
+#endif /* ALSA_H */

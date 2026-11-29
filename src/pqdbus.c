@@ -80,7 +80,7 @@ cleanup_service_context(ServiceContext *ctx)
     if (!ctx)
         return;
     if (ctx->pq_ctx)
-        cleanup_pq_hidl(ctx->pq_ctx);
+        pq_cleanup_hidl(ctx->pq_ctx);
     if (ctx->settings)
         g_object_unref(ctx->settings);
     free(ctx);
@@ -96,7 +96,7 @@ init_service_context(void)
     ctx->pq_ctx = NULL;
     ctx->settings = NULL;
 
-    ctx->pq_ctx = init_pq_hidl();
+    ctx->pq_ctx = pq_init_hidl();
     if (!ctx->pq_ctx) {
         cleanup_service_context(ctx);
         return NULL;
@@ -135,41 +135,41 @@ handle_method_call(GDBusConnection* connection,
     g_variant_get(parameters, "(i)", &mode);
 
     if (g_strcmp0(method_name, "SetPQMode") == 0)
-        set_pq_mode_hidl(ctx->pq_ctx->client, mode, 5 /* step */, ctx->settings);
+        pq_set_pq_mode_hidl(ctx->pq_ctx->client, mode, 5 /* step */, ctx->settings);
     else if (g_strcmp0(method_name, "EnableBlueLight") == 0)
-        enable_blue_light_hidl(ctx->pq_ctx->client, mode, 5 /* step */, ctx->settings);
+        pq_enable_blue_light_hidl(ctx->pq_ctx->client, mode, 5 /* step */, ctx->settings);
     else if (g_strcmp0(method_name, "SetBlueLightStrength") == 0)
-        set_blue_light_strength_hidl(ctx->pq_ctx->client, mode, 5 /* step */, ctx->settings);
+        pq_set_blue_light_strength_hidl(ctx->pq_ctx->client, mode, 5 /* step */, ctx->settings);
     else if (g_strcmp0(method_name, "EnableChameleon") == 0)
-        enable_chameleon_hidl(ctx->pq_ctx->client, mode, 5 /* step */, ctx->settings);
+        pq_enable_chameleon_hidl(ctx->pq_ctx->client, mode, 5 /* step */, ctx->settings);
     else if (g_strcmp0(method_name, "SetChameleonStrength") == 0)
-        set_chameleon_strength_hidl(ctx->pq_ctx->client, mode, 5 /* step */, ctx->settings);
+        pq_set_chameleon_strength_hidl(ctx->pq_ctx->client, mode, 5 /* step */, ctx->settings);
     else if (g_strcmp0(method_name, "SetGammaIndex") == 0)
-        set_gamma_index_hidl(ctx->pq_ctx->client, mode, 5 /* step */, ctx->settings);
+        pq_set_gamma_index_hidl(ctx->pq_ctx->client, mode, 5 /* step */, ctx->settings);
     else if (g_strcmp0(method_name, "SetFeatureDisplayColor") == 0)
-        set_feature_display_color_hidl(ctx->pq_ctx->client, mode, ctx->settings);
+        pq_set_feature_display_color_hidl(ctx->pq_ctx->client, mode, ctx->settings);
     else if (g_strcmp0(method_name, "SetFeatureContentColor") == 0)
-        set_feature_content_color_hidl(ctx->pq_ctx->client, mode, ctx->settings);
+        pq_set_feature_content_color_hidl(ctx->pq_ctx->client, mode, ctx->settings);
     else if (g_strcmp0(method_name, "SetFeatureContentColorVideo") == 0)
-        set_feature_content_color_video_hidl(ctx->pq_ctx->client, mode, ctx->settings);
+        pq_set_feature_content_color_video_hidl(ctx->pq_ctx->client, mode, ctx->settings);
     else if (g_strcmp0(method_name, "SetFeatureSharpness") == 0)
-        set_feature_sharpness_hidl(ctx->pq_ctx->client, mode, ctx->settings);
+        pq_set_feature_sharpness_hidl(ctx->pq_ctx->client, mode, ctx->settings);
     else if (g_strcmp0(method_name, "SetFeatureDynamicContrast") == 0)
-        set_feature_dynamic_contrast_hidl(ctx->pq_ctx->client, mode, ctx->settings);
+        pq_set_feature_dynamic_contrast_hidl(ctx->pq_ctx->client, mode, ctx->settings);
     else if (g_strcmp0(method_name, "SetFeatureDynamicSharpness") == 0)
-        set_feature_dynamic_sharpness_hidl(ctx->pq_ctx->client, mode, ctx->settings);
+        pq_set_feature_dynamic_sharpness_hidl(ctx->pq_ctx->client, mode, ctx->settings);
     else if (g_strcmp0(method_name, "SetFeatureDisplayCCorr") == 0)
-        set_feature_display_ccorr_hidl(ctx->pq_ctx->client, mode, ctx->settings);
+        pq_set_feature_display_ccorr_hidl(ctx->pq_ctx->client, mode, ctx->settings);
     else if (g_strcmp0(method_name, "SetFeatureDisplayGamma") == 0)
-        set_feature_display_gamma_hidl(ctx->pq_ctx->client, mode, ctx->settings);
+        pq_set_feature_display_gamma_hidl(ctx->pq_ctx->client, mode, ctx->settings);
     else if (g_strcmp0(method_name, "SetFeatureDisplayOverDrive") == 0)
-        set_feature_display_over_drive_hidl(ctx->pq_ctx->client, mode, ctx->settings);
+        pq_set_feature_display_over_drive_hidl(ctx->pq_ctx->client, mode, ctx->settings);
     else if (g_strcmp0(method_name, "SetFeatureISOAdaptiveSharpness") == 0)
-        set_feature_iso_adaptive_sharpness_hidl(ctx->pq_ctx->client, mode, ctx->settings);
+        pq_set_feature_iso_adaptive_sharpness_hidl(ctx->pq_ctx->client, mode, ctx->settings);
     else if (g_strcmp0(method_name, "SetFeatureUltraResolution") == 0)
-        set_feature_ultra_resolution_hidl(ctx->pq_ctx->client, mode, ctx->settings);
+        pq_set_feature_ultra_resolution_hidl(ctx->pq_ctx->client, mode, ctx->settings);
     else if (g_strcmp0(method_name, "SetFeatureVideoHDR") == 0)
-        set_feature_video_hdr_hidl(ctx->pq_ctx->client, mode, ctx->settings);
+        pq_set_feature_video_hdr_hidl(ctx->pq_ctx->client, mode, ctx->settings);
 
     g_dbus_method_invocation_return_value(invocation, NULL);
 }

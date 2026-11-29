@@ -83,14 +83,16 @@ typedef struct {
  *
  * @return PQContext pointer on success, NULL on failure
  */
-PQContext *init_pq_hidl(void);
+PQContext *
+pq_init_hidl(void);
 
 /**
  * Cleanup PQ HIDL interface and free resources
  *
  * @param ctx PQContext to be cleaned up
  */
-void cleanup_pq_hidl(PQContext* ctx);
+void
+pq_cleanup_hidl(PQContext* ctx);
 
 /**
  * Set display color demo window parameters
@@ -103,12 +105,13 @@ void cleanup_pq_hidl(PQContext* ctx);
  * @param end_y end position on y-axis (Range: 0x1 ~ 0xFFFF)
  * @return 0 if setColorRegion successfully executed, error code otherwise
  */
-int set_color_region_hidl(GBinderClient* client,
-                          const int split_en,
-                          const int start_x,
-                          const int end_x,
-                          const int start_y,
-                          const int end_y);
+int
+pq_set_color_region_hidl(GBinderClient* client,
+                         const int split_en,
+                         const int start_x,
+                         const int end_x,
+                         const int start_y,
+                         const int end_y);
 
 /**
  * Set PQ mode via HIDL interface
@@ -119,10 +122,11 @@ int set_color_region_hidl(GBinderClient* client,
  * @param settings GSettings instance for persisting the setting
  * @return 0 if setPQMode successfully executed, error code otherwise
  */
-int set_pq_mode_hidl(GBinderClient* client,
-                     const int mode,
-                     const int step,
-                     GSettings *settings);
+int
+pq_set_pq_mode_hidl(GBinderClient* client,
+                    const int mode,
+                    const int step,
+                    GSettings *settings);
 
 /**
  * Set TDSHP tuning flag to notify MDP not to write TDSHP HW
@@ -131,8 +135,9 @@ int set_pq_mode_hidl(GBinderClient* client,
  * @param tdshp_flag Flag set by tuning tool
  * @return 0 if setTDSHPFlag successfully executed, error code otherwise
  */
-int set_tdshp_flag(GBinderClient* client,
-                   const int tdshp_flag);
+int
+pq_set_tdshp_flag(GBinderClient* client,
+                  const int tdshp_flag);
 
 /**
  * Get TDSHP tuning flag that indicates current tuning status
@@ -140,7 +145,8 @@ int set_tdshp_flag(GBinderClient* client,
  * @param client GBinder client instance
  * @return Current TDSHP flag value, error code on failure
  */
-int get_tdshp_flag(GBinderClient* client);
+int
+pq_get_tdshp_flag(GBinderClient* client);
 
 /**
  * Set level of specific PQ parameter
@@ -153,12 +159,13 @@ int get_tdshp_flag(GBinderClient* client);
  * @param step Transition speed for PQ effect change
  * @return 0 if setPQIndex successfully executed, error code otherwise
  */
-int set_pq_index_hidl(GBinderClient* client,
-                      const int level,
-                      const int scenario,
-                      const int tuning_mode,
-                      const int index,
-                      const int step);
+int
+pq_set_pq_index_hidl(GBinderClient* client,
+                     const int level,
+                     const int scenario,
+                     const int tuning_mode,
+                     const int index,
+                     const int step);
 
 /**
  * Set scenario for changing DISP PQ parameters
@@ -168,9 +175,10 @@ int set_pq_index_hidl(GBinderClient* client,
  * @param step Transition speed for PQ effect change
  * @return 0 if setDISPScenario successfully executed, error code otherwise
  */
-int set_disp_scenario(GBinderClient* client,
-                      const int scenario,
-                      const int step);
+int
+pq_set_disp_scenario(GBinderClient* client,
+                     const int scenario,
+                     const int step);
 
 /**
  * Configure display color feature
@@ -180,9 +188,10 @@ int set_disp_scenario(GBinderClient* client,
  * @param settings GSettings instance for persisting the setting
  * @return 0 if setFeatureSwitch successfully executed, error code otherwise
  */
-int set_feature_display_color_hidl(GBinderClient* client,
-                                   const int mode,
-                                   GSettings *settings);
+int
+pq_set_feature_display_color_hidl(GBinderClient* client,
+                                  const int mode,
+                                  GSettings *settings);
 
 /**
  * Configure content color feature
@@ -192,9 +201,10 @@ int set_feature_display_color_hidl(GBinderClient* client,
  * @param settings GSettings instance for persisting the setting
  * @return 0 if setFeatureSwitch successfully executed, error code otherwise
  */
-int set_feature_content_color_hidl(GBinderClient* client,
-                                   const int mode,
-                                   GSettings *settings);
+int
+pq_set_feature_content_color_hidl(GBinderClient* client,
+                                  const int mode,
+                                  GSettings *settings);
 
 /**
  * Configure video content color feature
@@ -204,9 +214,10 @@ int set_feature_content_color_hidl(GBinderClient* client,
  * @param settings GSettings instance for persisting the setting
  * @return 0 if setFeatureSwitch successfully executed, error code otherwise
  */
-int set_feature_content_color_video_hidl(GBinderClient* client,
-                                         const int mode,
-                                         GSettings *settings);
+int
+pq_set_feature_content_color_video_hidl(GBinderClient* client,
+                                        const int mode,
+                                        GSettings *settings);
 
 /**
  * Set display sharpness level
@@ -216,9 +227,10 @@ int set_feature_content_color_video_hidl(GBinderClient* client,
  * @param settings GSettings instance for persisting the setting
  * @return 0 if setFeatureSwitch successfully executed, error code otherwise
  */
-int set_feature_sharpness_hidl(GBinderClient* client,
-                               const int mode,
-                               GSettings *settings);
+int
+pq_set_feature_sharpness_hidl(GBinderClient* client,
+                              const int mode,
+                              GSettings *settings);
 
 /**
  * Configure dynamic contrast feature
@@ -228,9 +240,10 @@ int set_feature_sharpness_hidl(GBinderClient* client,
  * @param settings GSettings instance for persisting the setting
  * @return 0 if setFeatureSwitch successfully executed, error code otherwise
  */
-int set_feature_dynamic_contrast_hidl(GBinderClient* client,
-                                      const int mode,
-                                      GSettings *settings);
+int
+pq_set_feature_dynamic_contrast_hidl(GBinderClient* client,
+                                     const int mode,
+                                     GSettings *settings);
 
 /**
  * Configure dynamic sharpness feature
@@ -240,9 +253,10 @@ int set_feature_dynamic_contrast_hidl(GBinderClient* client,
  * @param settings GSettings instance for persisting the setting
  * @return 0 if setFeatureSwitch successfully executed, error code otherwise
  */
-int set_feature_dynamic_sharpness_hidl(GBinderClient* client,
-                                       const int mode,
-                                       GSettings *settings);
+int
+pq_set_feature_dynamic_sharpness_hidl(GBinderClient* client,
+                                      const int mode,
+                                      GSettings *settings);
 
 /**
  * Configure display CCORR feature
@@ -252,9 +266,10 @@ int set_feature_dynamic_sharpness_hidl(GBinderClient* client,
  * @param settings GSettings instance for persisting the setting
  * @return 0 if setFeatureSwitch successfully executed, error code otherwise
  */
-int set_feature_display_ccorr_hidl(GBinderClient* client,
-                                   const int mode,
-                                   GSettings *settings);
+int
+pq_set_feature_display_ccorr_hidl(GBinderClient* client,
+                                  const int mode,
+                                  GSettings *settings);
 
 /**
  * Configure display gamma feature
@@ -264,9 +279,10 @@ int set_feature_display_ccorr_hidl(GBinderClient* client,
  * @param settings GSettings instance for persisting the setting
  * @return 0 if setFeatureSwitch successfully executed, error code otherwise
  */
-int set_feature_display_gamma_hidl(GBinderClient* client,
-                                   const int mode,
-                                   GSettings *settings);
+int
+pq_set_feature_display_gamma_hidl(GBinderClient* client,
+                                  const int mode,
+                                  GSettings *settings);
 
 /**
  * Configure display overdrive feature
@@ -276,9 +292,10 @@ int set_feature_display_gamma_hidl(GBinderClient* client,
  * @param settings GSettings instance for persisting the setting
  * @return 0 if setFeatureSwitch successfully executed, error code otherwise
  */
-int set_feature_display_over_drive_hidl(GBinderClient* client,
-                                        const int mode,
-                                        GSettings *settings);
+int
+pq_set_feature_display_over_drive_hidl(GBinderClient* client,
+                                       const int mode,
+                                       GSettings *settings);
 
 /**
  * Configure ISO adaptive sharpness feature
@@ -288,9 +305,10 @@ int set_feature_display_over_drive_hidl(GBinderClient* client,
  * @param settings GSettings instance for persisting the setting
  * @return 0 if setFeatureSwitch successfully executed, error code otherwise
  */
-int set_feature_iso_adaptive_sharpness_hidl(GBinderClient* client,
-                                            const int mode,
-                                            GSettings *settings);
+int
+pq_set_feature_iso_adaptive_sharpness_hidl(GBinderClient* client,
+                                           const int mode,
+                                           GSettings *settings);
 
 /**
  * Configure ultra resolution feature
@@ -300,9 +318,10 @@ int set_feature_iso_adaptive_sharpness_hidl(GBinderClient* client,
  * @param settings GSettings instance for persisting the setting
  * @return 0 if setFeatureSwitch successfully executed, error code otherwise
  */
-int set_feature_ultra_resolution_hidl(GBinderClient* client,
-                                      const int mode,
-                                      GSettings *settings);
+int
+pq_set_feature_ultra_resolution_hidl(GBinderClient* client,
+                                     const int mode,
+                                     GSettings *settings);
 
 /**
  * Configure video HDR feature
@@ -312,9 +331,10 @@ int set_feature_ultra_resolution_hidl(GBinderClient* client,
  * @param settings GSettings instance for persisting the setting
  * @return 0 if setFeatureSwitch successfully executed, error code otherwise
  */
-int set_feature_video_hdr_hidl(GBinderClient* client,
-                               const int mode,
-                               GSettings *settings);
+int
+pq_set_feature_video_hdr_hidl(GBinderClient* client,
+                              const int mode,
+                              GSettings *settings);
 
 /**
  * Get status of specific PQ feature
@@ -323,8 +343,9 @@ int set_feature_video_hdr_hidl(GBinderClient* client,
  * @param feature PQ Feature ID to query
  * @return Feature status (0: off, 1: on), error code on failure
  */
-int get_feature_switch(GBinderClient* client,
-                       const int feature);
+int
+pq_get_feature_switch(GBinderClient* client,
+                      const int feature);
 
 /**
  * Enable or disable blue light filter
@@ -335,10 +356,11 @@ int get_feature_switch(GBinderClient* client,
  * @param settings GSettings instance for persisting the setting
  * @return 0 if enableBlueLight successfully executed, error code otherwise
  */
-int enable_blue_light_hidl(GBinderClient* client,
-                           const int enable,
-                           const int step,
-                           GSettings *settings);
+int
+pq_enable_blue_light_hidl(GBinderClient* client,
+                          const int enable,
+                          const int step,
+                          GSettings *settings);
 
 /**
  * Get blue light filter enabled status
@@ -346,7 +368,8 @@ int enable_blue_light_hidl(GBinderClient* client,
  * @param client GBinder client instance
  * @return 1 if enabled, 0 if disabled, error code on failure
  */
-int get_blue_light_enabled_hidl(GBinderClient* client);
+int
+pq_get_blue_light_enabled_hidl(GBinderClient* client);
 
 /**
  * Set blue light filter strength
@@ -357,10 +380,11 @@ int get_blue_light_enabled_hidl(GBinderClient* client);
  * @param settings GSettings instance for persisting the setting
  * @return 0 if setBlueLightStrength successfully executed, error code otherwise
  */
-int set_blue_light_strength_hidl(GBinderClient* client,
-                                 const int strength,
-                                 const int step,
-                                 GSettings *settings);
+int
+pq_set_blue_light_strength_hidl(GBinderClient* client,
+                                const int strength,
+                                const int step,
+                                GSettings *settings);
 
 /**
  * Get current blue light filter strength
@@ -368,7 +392,8 @@ int set_blue_light_strength_hidl(GBinderClient* client,
  * @param client GBinder client instance
  * @return Current strength value, error code on failure
  */
-int get_blue_light_strength_hidl(GBinderClient* client);
+int
+pq_get_blue_light_strength_hidl(GBinderClient* client);
 
 /**
  * Enable or disable chameleon mode
@@ -379,10 +404,11 @@ int get_blue_light_strength_hidl(GBinderClient* client);
  * @param settings GSettings instance for persisting the setting
  * @return 0 if enableChameleon successfully executed, error code otherwise
  */
-int enable_chameleon_hidl(GBinderClient* client,
-                          const int enable,
-                          const int step,
-                          GSettings *settings);
+int
+pq_enable_chameleon_hidl(GBinderClient* client,
+                         const int enable,
+                         const int step,
+                         GSettings *settings);
 
 /**
  * Get chameleon mode enabled status
@@ -390,7 +416,8 @@ int enable_chameleon_hidl(GBinderClient* client,
  * @param client GBinder client instance
  * @return 1 if enabled, 0 if disabled, error code on failure
  */
-int get_chameleon_enabled_hidl(GBinderClient* client);
+int
+pq_get_chameleon_enabled_hidl(GBinderClient* client);
 
 /**
  * Set chameleon mode strength
@@ -401,10 +428,11 @@ int get_chameleon_enabled_hidl(GBinderClient* client);
  * @param settings GSettings instance for persisting the setting
  * @return 0 if setChameleonStrength successfully executed, error code otherwise
  */
-int set_chameleon_strength_hidl(GBinderClient* client,
-                                const int strength,
-                                const int step,
-                                GSettings *settings);
+int
+pq_set_chameleon_strength_hidl(GBinderClient* client,
+                               const int strength,
+                               const int step,
+                               GSettings *settings);
 
 /**
  * Get current chameleon mode strength
@@ -412,7 +440,8 @@ int set_chameleon_strength_hidl(GBinderClient* client,
  * @param client GBinder client instance
  * @return Current strength value, error code on failure
  */
-int get_chameleon_strength_hidl(GBinderClient* client);
+int
+pq_get_chameleon_strength_hidl(GBinderClient* client);
 
 /**
  * Set value to specific address for PQ Tuning
@@ -423,10 +452,11 @@ int get_chameleon_strength_hidl(GBinderClient* client);
  * @param value Value to set at specific address
  * @return 0 if setTuningField successfully executed, error code otherwise
  */
-int set_tuning_field_hidl(GBinderClient* client,
-                          const int pq_module,
-                          const int field,
-                          const int value);
+int
+pq_set_tuning_field_hidl(GBinderClient* client,
+                         const int pq_module,
+                         const int field,
+                         const int value);
 
 /**
  * Get value of specific address for PQ Tuning
@@ -436,9 +466,10 @@ int set_tuning_field_hidl(GBinderClient* client,
  * @param field Offset address (based on pq_module)
  * @return Value at specified address, error code on failure
  */
-int get_tuning_field_hidl(GBinderClient* client,
-                          const int pq_module,
-                          const int field);
+int
+pq_get_tuning_field_hidl(GBinderClient* client,
+                         const int pq_module,
+                         const int field);
 
 /**
  * Set color temperature for ambient light
@@ -449,10 +480,11 @@ int get_tuning_field_hidl(GBinderClient* client,
  * @param input_Y Debounced Y value of color temperature
  * @return 0 if setAmbientLightCT successfully executed, error code otherwise
  */
-int set_ambient_light_ct_hidl(GBinderClient* client,
-                              gdouble input_x,
-                              gdouble input_y,
-                              gdouble input_Y);
+int
+pq_set_ambient_light_ct_hidl(GBinderClient* client,
+                             gdouble input_x,
+                             gdouble input_y,
+                             gdouble input_Y);
 
 /**
  * Set ambient RGBW light values
@@ -464,11 +496,12 @@ int set_ambient_light_ct_hidl(GBinderClient* client,
  * @param input_W Undebounced W value of ambient light
  * @return 0 if setAmbientLightRGBW successfully executed, error code otherwise
  */
-int set_ambient_light_rgbw_hidl(GBinderClient* client,
-                                const int input_R,
-                                const int input_G,
-                                const int input_B,
-                                const int input_W);
+int
+pq_set_ambient_light_rgbw_hidl(GBinderClient* client,
+                               const int input_R,
+                               const int input_G,
+                               const int input_B,
+                               const int input_W);
 
 /**
  * Set gamma index value
@@ -479,10 +512,11 @@ int set_ambient_light_rgbw_hidl(GBinderClient* client,
  * @param settings GSettings instance for persisting the setting
  * @return 0 if setGammaIndex successfully executed, error code otherwise
  */
-int set_gamma_index_hidl(GBinderClient* client,
-                         const int index,
-                         const int step,
-                         GSettings *settings);
+int
+pq_set_gamma_index_hidl(GBinderClient* client,
+                        const int index,
+                        const int step,
+                        GSettings *settings);
 
 /**
  * Get current gamma index value
@@ -490,7 +524,8 @@ int set_gamma_index_hidl(GBinderClient* client,
  * @param client GBinder client instance
  * @return Current gamma index, error code on failure
  */
-int get_gamma_index_hidl(GBinderClient* client);
+int
+pq_get_gamma_index_hidl(GBinderClient* client);
 
 /**
  * Set External Panel Nits for Video HDR
@@ -499,8 +534,9 @@ int get_gamma_index_hidl(GBinderClient* client);
  * @param nits Panel nits value for external display
  * @return 0 if setExternalPanelNits successfully executed, error code otherwise
  */
-int set_external_panel_nits_hidl(GBinderClient* client,
-                                 const int nits);
+int
+pq_set_external_panel_nits_hidl(GBinderClient* client,
+                                const int nits);
 
 /**
  * Get External Panel Nits value
@@ -508,7 +544,8 @@ int set_external_panel_nits_hidl(GBinderClient* client,
  * @param client GBinder client instance
  * @return Current panel nits value, error code on failure
  */
-int get_external_panel_nits_hidl(GBinderClient* client);
+int
+pq_get_external_panel_nits_hidl(GBinderClient* client);
 
 /**
  * Set RGB channel gain values
@@ -520,11 +557,12 @@ int get_external_panel_nits_hidl(GBinderClient* client);
  * @param step Transition speed for effect change
  * @return 0 if setRGBGain successfully executed, error code otherwise
  */
-int set_rgb_gain_hidl(GBinderClient* client,
-                      const int r_gain,
-                      const int g_gain,
-                      const int b_gain,
-                      const int step);
+int
+pq_set_rgb_gain_hidl(GBinderClient* client,
+                     const int r_gain,
+                     const int g_gain,
+                     const int b_gain,
+                     const int step);
 
 /**
  * Configure global PQ switch that controls DC and Sharpness
@@ -534,9 +572,10 @@ int set_rgb_gain_hidl(GBinderClient* client,
  * @param settings GSettings instance for persisting the setting
  * @return 0 if setGlobalPQSwitch successfully executed, error code otherwise
  */
-int set_global_pq_switch_hidl(GBinderClient* client,
-                              const int mode,
-                              GSettings *settings);
+int
+pq_set_global_pq_switch_hidl(GBinderClient* client,
+                             const int mode,
+                             GSettings *settings);
 
 /**
  * Get global PQ switch status
@@ -544,7 +583,8 @@ int set_global_pq_switch_hidl(GBinderClient* client,
  * @param client GBinder client instance
  * @return Current switch value, error code on failure
  */
-int get_global_pq_switch_hidl(GBinderClient* client);
+int
+pq_get_global_pq_switch_hidl(GBinderClient* client);
 
 /**
  * Set global PQ strength for DC and Sharpness
@@ -554,9 +594,10 @@ int get_global_pq_switch_hidl(GBinderClient* client);
  * @param settings GSettings instance for persisting the setting
  * @return 0 if setGlobalPQStrength successfully executed, error code otherwise
  */
-int set_global_pq_strength_hidl(GBinderClient* client,
-                                const int strength,
-                                GSettings *settings);
+int
+pq_set_global_pq_strength_hidl(GBinderClient* client,
+                               const int strength,
+                               GSettings *settings);
 
 /**
  * Get current global PQ strength value
@@ -564,7 +605,8 @@ int set_global_pq_strength_hidl(GBinderClient* client,
  * @param client GBinder client instance
  * @return Current strength value, error code on failure
  */
-int get_global_pq_strength_hidl(GBinderClient* client);
+int
+pq_get_global_pq_strength_hidl(GBinderClient* client);
 
 /**
  * Set global PQ stable status
@@ -573,8 +615,9 @@ int get_global_pq_strength_hidl(GBinderClient* client);
  * @param stable Stability status value
  * @return 0 if setGlobalPQStableStatus successfully executed, error code otherwise
  */
-int set_global_pq_stable_status_hidl(GBinderClient* client,
-                                     const int stable);
+int
+pq_set_global_pq_stable_status_hidl(GBinderClient* client,
+                                    const int stable);
 
 /**
  * Get current global PQ stable status
@@ -582,7 +625,8 @@ int set_global_pq_stable_status_hidl(GBinderClient* client,
  * @param client GBinder client instance
  * @return Current stable status value, error code on failure
  */
-int get_global_pq_stable_status_hidl(GBinderClient* client);
+int
+pq_get_global_pq_stable_status_hidl(GBinderClient* client);
 
 /**
  * Run a PQ HIDL command
@@ -591,7 +635,8 @@ int get_global_pq_stable_status_hidl(GBinderClient* client);
  * @param mode Mode value for the selected function
  * @return 0 on success, 1 on failure
  */
-int run_pq_hidl(const int func,
-                const int mode);
+int
+pq_run_hidl(const int func,
+           const int mode);
 
-#endif // PQ_H
+#endif /* PQ_H */

@@ -10,12 +10,12 @@
 #include <gio/gio.h>
 
 int
-set_color_region_hidl(GBinderClient* client,
-                      const int split_en,
-                      const int start_x,
-                      const int end_x,
-                      const int start_y,
-                      const int end_y)
+pq_set_color_region_hidl(GBinderClient* client,
+                         const int split_en,
+                         const int start_x,
+                         const int end_x,
+                         const int start_y,
+                         const int end_y)
 {
     gint status = 0, retval = 0;
     GBinderLocalRequest* req = gbinder_client_new_request(client);
@@ -23,7 +23,7 @@ set_color_region_hidl(GBinderClient* client,
     GBinderReader reader;
     GBinderRemoteReply* reply;
 
-    // setColorRegion
+    /* setColorRegion */
     gbinder_local_request_init_writer(req, &writer);
     gbinder_writer_append_int32(&writer, split_en);
     gbinder_writer_append_int32(&writer, start_x);
@@ -51,10 +51,10 @@ set_color_region_hidl(GBinderClient* client,
 }
 
 int
-set_pq_mode_hidl(GBinderClient* client,
-                 const int mode,
-                 const int step,
-                 GSettings *settings)
+pq_set_pq_mode_hidl(GBinderClient* client,
+                    const int mode,
+                    const int step,
+                    GSettings *settings)
 {
     gint status = 0, retval = 0;
     GBinderLocalRequest* req = gbinder_client_new_request(client);
@@ -62,7 +62,7 @@ set_pq_mode_hidl(GBinderClient* client,
     GBinderReader reader;
     GBinderRemoteReply* reply;
 
-    // setPQMode
+    /* setPQMode */
     gbinder_local_request_init_writer(req, &writer);
     gbinder_writer_append_int32(&writer, mode);
     gbinder_writer_append_int32(&writer, step);
@@ -92,8 +92,8 @@ set_pq_mode_hidl(GBinderClient* client,
 }
 
 int
-set_tdshp_flag(GBinderClient* client,
-               const int tdshp_flag)
+pq_set_tdshp_flag(GBinderClient* client,
+                  const int tdshp_flag)
 {
     gint status = 0, retval = 0;
     GBinderLocalRequest* req = gbinder_client_new_request(client);
@@ -101,7 +101,7 @@ set_tdshp_flag(GBinderClient* client,
     GBinderReader reader;
     GBinderRemoteReply* reply;
 
-    // setTDSHPFlag
+    /* setTDSHPFlag */
     gbinder_local_request_init_writer(req, &writer);
     gbinder_writer_append_int32(&writer, tdshp_flag);
     reply = gbinder_client_transact_sync_reply(client, SET_TDSHP_FLAG, req, &status);
@@ -125,7 +125,7 @@ set_tdshp_flag(GBinderClient* client,
 }
 
 int
-get_tdshp_flag(GBinderClient* client)
+pq_get_tdshp_flag(GBinderClient* client)
 {
     gint status = 0, retval = 0, tdshp_flag;
     GBinderLocalRequest* req = gbinder_client_new_request(client);
@@ -133,7 +133,7 @@ get_tdshp_flag(GBinderClient* client)
     GBinderReader reader;
     GBinderRemoteReply* reply;
 
-    // getTDSHPFlag
+    /* getTDSHPFlag */
     gbinder_local_request_init_writer(req, &writer);
     gbinder_writer_append_int32(&writer, tdshp_flag);
     reply = gbinder_client_transact_sync_reply(client, GET_TDSHP_FLAG, req, &status);
@@ -161,12 +161,12 @@ get_tdshp_flag(GBinderClient* client)
 }
 
 int
-set_pq_index_hidl(GBinderClient* client,
-                  const int level,
-                  const int scenario,
-                  const int tuning_mode,
-                  const int index,
-                  const int step)
+pq_set_pq_index_hidl(GBinderClient* client,
+                     const int level,
+                     const int scenario,
+                     const int tuning_mode,
+                     const int index,
+                     const int step)
 {
     gint status = 0, retval = 0;
     GBinderLocalRequest* req = gbinder_client_new_request(client);
@@ -174,7 +174,7 @@ set_pq_index_hidl(GBinderClient* client,
     GBinderReader reader;
     GBinderRemoteReply* reply;
 
-    // setPQIndex
+    /* setPQIndex */
     gbinder_local_request_init_writer(req, &writer);
     gbinder_writer_append_int32(&writer, level);
     gbinder_writer_append_int32(&writer, scenario);
@@ -202,9 +202,9 @@ set_pq_index_hidl(GBinderClient* client,
 }
 
 int
-set_disp_scenario(GBinderClient* client,
-                  const int scenario,
-                  const int step)
+pq_set_disp_scenario(GBinderClient* client,
+                     const int scenario,
+                     const int step)
 {
     gint status = 0, retval = 0;
     GBinderLocalRequest* req = gbinder_client_new_request(client);
@@ -212,7 +212,7 @@ set_disp_scenario(GBinderClient* client,
     GBinderReader reader;
     GBinderRemoteReply* reply;
 
-    // setDISPScenario
+    /* setDISPScenario */
     gbinder_local_request_init_writer(req, &writer);
     gbinder_writer_append_int32(&writer, scenario);
     gbinder_writer_append_int32(&writer, step);
@@ -237,9 +237,9 @@ set_disp_scenario(GBinderClient* client,
 }
 
 int
-set_feature_display_color_hidl(GBinderClient* client,
-                               const int mode,
-                               GSettings *settings)
+pq_set_feature_display_color_hidl(GBinderClient* client,
+                                  const int mode,
+                                  GSettings *settings)
 {
     gint status = 0, retval = 0;
     GBinderLocalRequest* req = gbinder_client_new_request(client);
@@ -247,7 +247,7 @@ set_feature_display_color_hidl(GBinderClient* client,
     GBinderReader reader;
     GBinderRemoteReply* reply;
 
-    // setFeatureSwitch
+    /* setFeatureSwitch */
     gbinder_local_request_init_writer(req, &writer);
     gbinder_writer_append_int32(&writer, DISPLAY_COLOR);
     gbinder_writer_append_int32(&writer, mode);
@@ -277,9 +277,9 @@ set_feature_display_color_hidl(GBinderClient* client,
 }
 
 int
-set_feature_content_color_hidl(GBinderClient* client,
-                               const int mode,
-                               GSettings *settings)
+pq_set_feature_content_color_hidl(GBinderClient* client,
+                                  const int mode,
+                                  GSettings *settings)
 {
     gint status = 0, retval = 0;
     GBinderLocalRequest* req = gbinder_client_new_request(client);
@@ -287,7 +287,7 @@ set_feature_content_color_hidl(GBinderClient* client,
     GBinderReader reader;
     GBinderRemoteReply* reply;
 
-    // setFeatureSwitch
+    /* setFeatureSwitch */
     gbinder_local_request_init_writer(req, &writer);
     gbinder_writer_append_int32(&writer, CONTENT_COLOR);
     gbinder_writer_append_int32(&writer, mode);
@@ -317,9 +317,9 @@ set_feature_content_color_hidl(GBinderClient* client,
 }
 
 int
-set_feature_content_color_video_hidl(GBinderClient* client,
-                                     const int mode,
-                                     GSettings *settings)
+pq_set_feature_content_color_video_hidl(GBinderClient* client,
+                                        const int mode,
+                                        GSettings *settings)
 {
     gint status = 0, retval = 0;
     GBinderLocalRequest* req = gbinder_client_new_request(client);
@@ -327,7 +327,7 @@ set_feature_content_color_video_hidl(GBinderClient* client,
     GBinderReader reader;
     GBinderRemoteReply* reply;
 
-    // setFeatureSwitch
+    /* setFeatureSwitch */
     gbinder_local_request_init_writer(req, &writer);
     gbinder_writer_append_int32(&writer, CONTENT_COLOR_VIDEO);
     gbinder_writer_append_int32(&writer, mode);
@@ -357,9 +357,9 @@ set_feature_content_color_video_hidl(GBinderClient* client,
 }
 
 int
-set_feature_sharpness_hidl(GBinderClient* client,
-                           const int mode,
-                           GSettings *settings)
+pq_set_feature_sharpness_hidl(GBinderClient* client,
+                              const int mode,
+                              GSettings *settings)
 {
     gint status = 0, retval = 0;
     GBinderLocalRequest* req = gbinder_client_new_request(client);
@@ -367,7 +367,7 @@ set_feature_sharpness_hidl(GBinderClient* client,
     GBinderReader reader;
     GBinderRemoteReply* reply;
 
-    // setFeatureSwitch
+    /* setFeatureSwitch */
     gbinder_local_request_init_writer(req, &writer);
     gbinder_writer_append_int32(&writer, SHARPNESS);
     gbinder_writer_append_int32(&writer, mode);
@@ -397,9 +397,9 @@ set_feature_sharpness_hidl(GBinderClient* client,
 }
 
 int
-set_feature_dynamic_contrast_hidl(GBinderClient* client,
-                                  const int mode,
-                                  GSettings *settings)
+pq_set_feature_dynamic_contrast_hidl(GBinderClient* client,
+                                     const int mode,
+                                     GSettings *settings)
 {
     gint status = 0, retval = 0;
     GBinderLocalRequest* req = gbinder_client_new_request(client);
@@ -407,7 +407,7 @@ set_feature_dynamic_contrast_hidl(GBinderClient* client,
     GBinderReader reader;
     GBinderRemoteReply* reply;
 
-    // setFeatureSwitch
+    /* setFeatureSwitch */
     gbinder_local_request_init_writer(req, &writer);
     gbinder_writer_append_int32(&writer, DYNAMIC_CONTRAST);
     gbinder_writer_append_int32(&writer, mode);
@@ -437,9 +437,9 @@ set_feature_dynamic_contrast_hidl(GBinderClient* client,
 }
 
 int
-set_feature_dynamic_sharpness_hidl(GBinderClient* client,
-                                   const int mode,
-                                   GSettings *settings)
+pq_set_feature_dynamic_sharpness_hidl(GBinderClient* client,
+                                      const int mode,
+                                      GSettings *settings)
 {
     gint status = 0, retval = 0;
     GBinderLocalRequest* req = gbinder_client_new_request(client);
@@ -447,7 +447,7 @@ set_feature_dynamic_sharpness_hidl(GBinderClient* client,
     GBinderReader reader;
     GBinderRemoteReply* reply;
 
-    // setFeatureSwitch
+    /* setFeatureSwitch */
     gbinder_local_request_init_writer(req, &writer);
     gbinder_writer_append_int32(&writer, DYNAMIC_SHARPNESS);
     gbinder_writer_append_int32(&writer, mode);
@@ -477,9 +477,9 @@ set_feature_dynamic_sharpness_hidl(GBinderClient* client,
 }
 
 int
-set_feature_display_ccorr_hidl(GBinderClient* client,
-                               const int mode,
-                               GSettings *settings)
+pq_set_feature_display_ccorr_hidl(GBinderClient* client,
+                                  const int mode,
+                                  GSettings *settings)
 {
     gint status = 0, retval = 0;
     GBinderLocalRequest* req = gbinder_client_new_request(client);
@@ -487,7 +487,7 @@ set_feature_display_ccorr_hidl(GBinderClient* client,
     GBinderReader reader;
     GBinderRemoteReply* reply;
 
-    // setFeatureSwitch
+    /* setFeatureSwitch */
     gbinder_local_request_init_writer(req, &writer);
     gbinder_writer_append_int32(&writer, DISPLAY_CCORR);
     gbinder_writer_append_int32(&writer, mode);
@@ -517,9 +517,9 @@ set_feature_display_ccorr_hidl(GBinderClient* client,
 }
 
 int
-set_feature_display_gamma_hidl(GBinderClient* client,
-                               const int mode,
-                               GSettings *settings)
+pq_set_feature_display_gamma_hidl(GBinderClient* client,
+                                  const int mode,
+                                  GSettings *settings)
 {
     gint status = 0, retval = 0;
     GBinderLocalRequest* req = gbinder_client_new_request(client);
@@ -527,7 +527,7 @@ set_feature_display_gamma_hidl(GBinderClient* client,
     GBinderReader reader;
     GBinderRemoteReply* reply;
 
-    // setFeatureSwitch
+    /* setFeatureSwitch */
     gbinder_local_request_init_writer(req, &writer);
     gbinder_writer_append_int32(&writer, DISPLAY_GAMMA);
     gbinder_writer_append_int32(&writer, mode);
@@ -557,9 +557,9 @@ set_feature_display_gamma_hidl(GBinderClient* client,
 }
 
 int
-set_feature_display_over_drive_hidl(GBinderClient* client,
-                                    const int mode,
-                                    GSettings *settings)
+pq_set_feature_display_over_drive_hidl(GBinderClient* client,
+                                       const int mode,
+                                       GSettings *settings)
 {
     gint status = 0, retval = 0;
     GBinderLocalRequest* req = gbinder_client_new_request(client);
@@ -567,7 +567,7 @@ set_feature_display_over_drive_hidl(GBinderClient* client,
     GBinderReader reader;
     GBinderRemoteReply* reply;
 
-    // setFeatureSwitch
+    /* setFeatureSwitch */
     gbinder_local_request_init_writer(req, &writer);
     gbinder_writer_append_int32(&writer, DISPLAY_OVER_DRIVE);
     gbinder_writer_append_int32(&writer, mode);
@@ -597,9 +597,9 @@ set_feature_display_over_drive_hidl(GBinderClient* client,
 }
 
 int
-set_feature_iso_adaptive_sharpness_hidl(GBinderClient* client,
-                                        const int mode,
-                                        GSettings *settings)
+pq_set_feature_iso_adaptive_sharpness_hidl(GBinderClient* client,
+                                           const int mode,
+                                           GSettings *settings)
 {
     gint status = 0, retval = 0;
     GBinderLocalRequest* req = gbinder_client_new_request(client);
@@ -607,7 +607,7 @@ set_feature_iso_adaptive_sharpness_hidl(GBinderClient* client,
     GBinderReader reader;
     GBinderRemoteReply* reply;
 
-    // setFeatureSwitch
+    /* setFeatureSwitch */
     gbinder_local_request_init_writer(req, &writer);
     gbinder_writer_append_int32(&writer, ISO_ADAPTIVE_SHARPNESS);
     gbinder_writer_append_int32(&writer, mode);
@@ -637,9 +637,9 @@ set_feature_iso_adaptive_sharpness_hidl(GBinderClient* client,
 }
 
 int
-set_feature_ultra_resolution_hidl(GBinderClient* client,
-                                  const int mode,
-                                  GSettings *settings)
+pq_set_feature_ultra_resolution_hidl(GBinderClient* client,
+                                     const int mode,
+                                     GSettings *settings)
 {
     gint status = 0, retval = 0;
     GBinderLocalRequest* req = gbinder_client_new_request(client);
@@ -647,7 +647,7 @@ set_feature_ultra_resolution_hidl(GBinderClient* client,
     GBinderReader reader;
     GBinderRemoteReply* reply;
 
-    // setFeatureSwitch
+    /* setFeatureSwitch */
     gbinder_local_request_init_writer(req, &writer);
     gbinder_writer_append_int32(&writer, ULTRA_RESOLUTION);
     gbinder_writer_append_int32(&writer, mode);
@@ -677,9 +677,9 @@ set_feature_ultra_resolution_hidl(GBinderClient* client,
 }
 
 int
-set_feature_video_hdr_hidl(GBinderClient* client,
-                           const int mode,
-                           GSettings *settings)
+pq_set_feature_video_hdr_hidl(GBinderClient* client,
+                              const int mode,
+                              GSettings *settings)
 {
     gint status = 0, retval = 0;
     GBinderLocalRequest* req = gbinder_client_new_request(client);
@@ -687,7 +687,7 @@ set_feature_video_hdr_hidl(GBinderClient* client,
     GBinderReader reader;
     GBinderRemoteReply* reply;
 
-    // setFeatureSwitch
+    /* setFeatureSwitch */
     gbinder_local_request_init_writer(req, &writer);
     gbinder_writer_append_int32(&writer, VIDEO_HDR);
     gbinder_writer_append_int32(&writer, mode);
@@ -717,8 +717,8 @@ set_feature_video_hdr_hidl(GBinderClient* client,
 }
 
 int
-get_feature_switch(GBinderClient* client,
-                   const int feature)
+pq_get_feature_switch(GBinderClient* client,
+                      const int feature)
 {
     gint status = 0, retval = 0, value;
     GBinderLocalRequest* req = gbinder_client_new_request(client);
@@ -726,7 +726,7 @@ get_feature_switch(GBinderClient* client,
     GBinderReader reader;
     GBinderRemoteReply* reply;
 
-    // getFeatureSwitch
+    /* getFeatureSwitch */
     gbinder_local_request_init_writer(req, &writer);
     gbinder_writer_append_int32(&writer, feature);
     reply = gbinder_client_transact_sync_reply(client, GET_FEATURE_SWITCH, req, &status);
@@ -754,10 +754,10 @@ get_feature_switch(GBinderClient* client,
 }
 
 int
-enable_blue_light_hidl(GBinderClient* client,
-                       const int enable,
-                       const int step,
-                       GSettings *settings)
+pq_enable_blue_light_hidl(GBinderClient* client,
+                          const int enable,
+                          const int step,
+                          GSettings *settings)
 {
     gint status = 0, retval = 0;
     GBinderLocalRequest* req = gbinder_client_new_request(client);
@@ -765,7 +765,7 @@ enable_blue_light_hidl(GBinderClient* client,
     GBinderReader reader;
     GBinderRemoteReply* reply;
 
-    // enableBlueLight
+    /* enableBlueLight */
     gbinder_local_request_init_writer(req, &writer);
     gbinder_writer_append_bool(&writer, enable);
     gbinder_writer_append_int32(&writer, step);
@@ -794,7 +794,7 @@ enable_blue_light_hidl(GBinderClient* client,
 }
 
 int
-get_blue_light_enabled_hidl(GBinderClient* client)
+pq_get_blue_light_enabled_hidl(GBinderClient* client)
 {
     gint status = 0, retval = 0;
     gboolean is_enabled = FALSE;
@@ -803,7 +803,7 @@ get_blue_light_enabled_hidl(GBinderClient* client)
     GBinderReader reader;
     GBinderRemoteReply* reply;
 
-    // getBlueLightEnabled
+    /* getBlueLightEnabled */
     gbinder_local_request_init_writer(req, &writer);
     reply = gbinder_client_transact_sync_reply(client, GET_BLUE_LIGHT_ENABLED, req, &status);
 
@@ -830,10 +830,10 @@ get_blue_light_enabled_hidl(GBinderClient* client)
 }
 
 int
-set_blue_light_strength_hidl(GBinderClient* client,
-                             const int strength,
-                             const int step,
-                             GSettings *settings)
+pq_set_blue_light_strength_hidl(GBinderClient* client,
+                                const int strength,
+                                const int step,
+                                GSettings *settings)
 {
     gint status = 0, retval = 0;
     GBinderLocalRequest* req = gbinder_client_new_request(client);
@@ -841,7 +841,7 @@ set_blue_light_strength_hidl(GBinderClient* client,
     GBinderReader reader;
     GBinderRemoteReply* reply;
 
-    // setBlueLightStrength
+    /* setBlueLightStrength */
     gbinder_local_request_init_writer(req, &writer);
     gbinder_writer_append_int32(&writer, strength);
     gbinder_writer_append_int32(&writer, step);
@@ -871,7 +871,7 @@ set_blue_light_strength_hidl(GBinderClient* client,
 }
 
 int
-get_blue_light_strength_hidl(GBinderClient* client)
+pq_get_blue_light_strength_hidl(GBinderClient* client)
 {
     gint status = 0, retval = 0, strength = 0;
     GBinderLocalRequest* req = gbinder_client_new_request(client);
@@ -879,7 +879,7 @@ get_blue_light_strength_hidl(GBinderClient* client)
     GBinderReader reader;
     GBinderRemoteReply* reply;
 
-    // getBlueLightStrength
+    /* getBlueLightStrength */
     gbinder_local_request_init_writer(req, &writer);
     reply = gbinder_client_transact_sync_reply(client, GET_BLUE_LIGHT_STRENGTH, req, &status);
 
@@ -906,10 +906,10 @@ get_blue_light_strength_hidl(GBinderClient* client)
 }
 
 int
-enable_chameleon_hidl(GBinderClient* client,
-                      const int enable,
-                      const int step,
-                      GSettings *settings)
+pq_enable_chameleon_hidl(GBinderClient* client,
+                         const int enable,
+                         const int step,
+                         GSettings *settings)
 {
     gint status = 0, retval = 0;
     GBinderLocalRequest* req = gbinder_client_new_request(client);
@@ -917,7 +917,7 @@ enable_chameleon_hidl(GBinderClient* client,
     GBinderReader reader;
     GBinderRemoteReply* reply;
 
-    // enableChameleon
+    /* enableChameleon */
     gbinder_local_request_init_writer(req, &writer);
     gbinder_writer_append_bool(&writer, enable);
     gbinder_writer_append_int32(&writer, step);
@@ -947,7 +947,7 @@ enable_chameleon_hidl(GBinderClient* client,
 }
 
 int
-get_chameleon_enabled_hidl(GBinderClient* client)
+pq_get_chameleon_enabled_hidl(GBinderClient* client)
 {
     gint status = 0, retval = 0;
     gboolean is_enabled = FALSE;
@@ -956,7 +956,7 @@ get_chameleon_enabled_hidl(GBinderClient* client)
     GBinderReader reader;
     GBinderRemoteReply* reply;
 
-    // getChameleonEnabled
+    /* getChameleonEnabled */
     gbinder_local_request_init_writer(req, &writer);
     reply = gbinder_client_transact_sync_reply(client, GET_CHAMELEON_ENABLED, req, &status);
 
@@ -983,10 +983,10 @@ get_chameleon_enabled_hidl(GBinderClient* client)
 }
 
 int
-set_chameleon_strength_hidl(GBinderClient* client,
-                            const int strength,
-                            const int step,
-                            GSettings *settings)
+pq_set_chameleon_strength_hidl(GBinderClient* client,
+                               const int strength,
+                               const int step,
+                               GSettings *settings)
 {
     gint status = 0, retval = 0;
     GBinderLocalRequest* req = gbinder_client_new_request(client);
@@ -994,7 +994,7 @@ set_chameleon_strength_hidl(GBinderClient* client,
     GBinderReader reader;
     GBinderRemoteReply* reply;
 
-    // setChameleonStrength
+    /* setChameleonStrength */
     gbinder_local_request_init_writer(req, &writer);
     gbinder_writer_append_int32(&writer, strength);
     gbinder_writer_append_int32(&writer, step);
@@ -1024,7 +1024,7 @@ set_chameleon_strength_hidl(GBinderClient* client,
 }
 
 int
-get_chameleon_strength_hidl(GBinderClient* client)
+pq_get_chameleon_strength_hidl(GBinderClient* client)
 {
     gint status = 0, retval = 0, strength = 0;
     GBinderLocalRequest* req = gbinder_client_new_request(client);
@@ -1032,7 +1032,7 @@ get_chameleon_strength_hidl(GBinderClient* client)
     GBinderReader reader;
     GBinderRemoteReply* reply;
 
-    // getChameleonStrength
+    /* getChameleonStrength */
     gbinder_local_request_init_writer(req, &writer);
     reply = gbinder_client_transact_sync_reply(client, GET_CHAMELEON_STRENGTH, req, &status);
 
@@ -1059,10 +1059,10 @@ get_chameleon_strength_hidl(GBinderClient* client)
 }
 
 int
-set_tuning_field_hidl(GBinderClient* client,
-                      const int pq_module,
-                      const int field,
-                      const int value)
+pq_set_tuning_field_hidl(GBinderClient* client,
+                         const int pq_module,
+                         const int field,
+                         const int value)
 {
     gint status = 0, retval = 0;
     GBinderLocalRequest* req = gbinder_client_new_request(client);
@@ -1070,7 +1070,7 @@ set_tuning_field_hidl(GBinderClient* client,
     GBinderReader reader;
     GBinderRemoteReply* reply;
 
-    // setTuningField
+    /* setTuningField */
     gbinder_local_request_init_writer(req, &writer);
     gbinder_writer_append_int32(&writer, pq_module);
     gbinder_writer_append_int32(&writer, field);
@@ -1097,9 +1097,9 @@ set_tuning_field_hidl(GBinderClient* client,
 }
 
 int
-get_tuning_field_hidl(GBinderClient* client,
-                      const int pq_module,
-                      const int field)
+pq_get_tuning_field_hidl(GBinderClient* client,
+                         const int pq_module,
+                         const int field)
 {
     gint status = 0, retval = 0, value = 0;
     GBinderLocalRequest* req = gbinder_client_new_request(client);
@@ -1107,7 +1107,7 @@ get_tuning_field_hidl(GBinderClient* client,
     GBinderReader reader;
     GBinderRemoteReply* reply;
 
-    // getTuningField
+    /* getTuningField */
     gbinder_local_request_init_writer(req, &writer);
     gbinder_writer_append_int32(&writer, pq_module);
     gbinder_writer_append_int32(&writer, field);
@@ -1136,10 +1136,10 @@ get_tuning_field_hidl(GBinderClient* client,
 }
 
 int
-set_ambient_light_ct_hidl(GBinderClient* client,
-                          gdouble input_x,
-                          gdouble input_y,
-                          gdouble input_Y)
+pq_set_ambient_light_ct_hidl(GBinderClient* client,
+                             gdouble input_x,
+                             gdouble input_y,
+                             gdouble input_Y)
 {
     gint status = 0, retval = 0;
     GBinderLocalRequest* req = gbinder_client_new_request(client);
@@ -1147,7 +1147,7 @@ set_ambient_light_ct_hidl(GBinderClient* client,
     GBinderReader reader;
     GBinderRemoteReply* reply;
 
-    // setAmbientLightCT
+    /* setAmbientLightCT */
     gbinder_local_request_init_writer(req, &writer);
     gbinder_writer_append_double(&writer, input_x);
     gbinder_writer_append_double(&writer, input_y);
@@ -1174,11 +1174,11 @@ set_ambient_light_ct_hidl(GBinderClient* client,
 }
 
 int
-set_ambient_light_rgbw_hidl(GBinderClient* client,
-                            const int input_R,
-                            const int input_G,
-                            const int input_B,
-                            const int input_W)
+pq_set_ambient_light_rgbw_hidl(GBinderClient* client,
+                               const int input_R,
+                               const int input_G,
+                               const int input_B,
+                               const int input_W)
 {
     gint status = 0, retval = 0;
     GBinderLocalRequest* req = gbinder_client_new_request(client);
@@ -1186,7 +1186,7 @@ set_ambient_light_rgbw_hidl(GBinderClient* client,
     GBinderReader reader;
     GBinderRemoteReply* reply;
 
-    // setAmbientLightRGBW
+    /* setAmbientLightRGBW */
     gbinder_local_request_init_writer(req, &writer);
     gbinder_writer_append_int32(&writer, input_R);
     gbinder_writer_append_int32(&writer, input_G);
@@ -1214,10 +1214,10 @@ set_ambient_light_rgbw_hidl(GBinderClient* client,
 }
 
 int
-set_gamma_index_hidl(GBinderClient* client,
-                     const int index,
-                     const int step,
-                     GSettings *settings)
+pq_set_gamma_index_hidl(GBinderClient* client,
+                        const int index,
+                        const int step,
+                        GSettings *settings)
 {
     gint status = 0, retval = 0;
     GBinderLocalRequest* req = gbinder_client_new_request(client);
@@ -1225,7 +1225,7 @@ set_gamma_index_hidl(GBinderClient* client,
     GBinderReader reader;
     GBinderRemoteReply* reply;
 
-    // setGammaIndex
+    /* setGammaIndex */
     gbinder_local_request_init_writer(req, &writer);
     gbinder_writer_append_bool(&writer, index);
     gbinder_writer_append_int32(&writer, step);
@@ -1255,7 +1255,7 @@ set_gamma_index_hidl(GBinderClient* client,
 }
 
 int
-get_gamma_index_hidl(GBinderClient* client)
+pq_get_gamma_index_hidl(GBinderClient* client)
 {
     gint status = 0, retval = 0, index = 0;
     GBinderLocalRequest* req = gbinder_client_new_request(client);
@@ -1263,7 +1263,7 @@ get_gamma_index_hidl(GBinderClient* client)
     GBinderReader reader;
     GBinderRemoteReply* reply;
 
-    // getGammaIndex
+    /* getGammaIndex */
     gbinder_local_request_init_writer(req, &writer);
     reply = gbinder_client_transact_sync_reply(client, GET_GAMMA_INDEX, req, &status);
 
@@ -1290,8 +1290,8 @@ get_gamma_index_hidl(GBinderClient* client)
 }
 
 int
-set_external_panel_nits_hidl(GBinderClient* client,
-                             const int nits)
+pq_set_external_panel_nits_hidl(GBinderClient* client,
+                                const int nits)
 {
     gint status = 0, retval = 0;
     GBinderLocalRequest* req = gbinder_client_new_request(client);
@@ -1299,7 +1299,7 @@ set_external_panel_nits_hidl(GBinderClient* client,
     GBinderReader reader;
     GBinderRemoteReply* reply;
 
-    // setExternalPanelNits
+    /* setExternalPanelNits */
     gbinder_local_request_init_writer(req, &writer);
     gbinder_writer_append_int32(&writer, nits);
     reply = gbinder_client_transact_sync_reply(client, SET_EXTERNAL_PANEL_NITS, req, &status);
@@ -1323,7 +1323,7 @@ set_external_panel_nits_hidl(GBinderClient* client,
 }
 
 int
-get_external_panel_nits_hidl(GBinderClient* client)
+pq_get_external_panel_nits_hidl(GBinderClient* client)
 {
     gint status = 0, retval = 0, nits = 0;
     GBinderLocalRequest* req = gbinder_client_new_request(client);
@@ -1331,7 +1331,7 @@ get_external_panel_nits_hidl(GBinderClient* client)
     GBinderReader reader;
     GBinderRemoteReply* reply;
 
-    // getExternalPanelNits
+    /* getExternalPanelNits */
     gbinder_local_request_init_writer(req, &writer);
     reply = gbinder_client_transact_sync_reply(client, GET_EXTERNAL_PANEL_NITS, req, &status);
 
@@ -1358,11 +1358,11 @@ get_external_panel_nits_hidl(GBinderClient* client)
 }
 
 int
-set_rgb_gain_hidl(GBinderClient* client,
-                  const int r_gain,
-                  const int g_gain,
-                  const int b_gain,
-                  const int step)
+pq_set_rgb_gain_hidl(GBinderClient* client,
+                     const int r_gain,
+                     const int g_gain,
+                     const int b_gain,
+                     const int step)
 {
     gint status = 0, retval = 0;
     GBinderLocalRequest* req = gbinder_client_new_request(client);
@@ -1370,7 +1370,7 @@ set_rgb_gain_hidl(GBinderClient* client,
     GBinderReader reader;
     GBinderRemoteReply* reply;
 
-    // setRGBGain
+    /* setRGBGain */
     gbinder_local_request_init_writer(req, &writer);
     gbinder_writer_append_int32(&writer, r_gain);
     gbinder_writer_append_int32(&writer, g_gain);
@@ -1398,9 +1398,9 @@ set_rgb_gain_hidl(GBinderClient* client,
 }
 
 int
-set_global_pq_switch_hidl(GBinderClient* client,
-                          const int mode,
-                          GSettings *settings)
+pq_set_global_pq_switch_hidl(GBinderClient* client,
+                             const int mode,
+                             GSettings *settings)
 {
     gint status = 0, retval = 0;
     GBinderLocalRequest* req = gbinder_client_new_request(client);
@@ -1408,7 +1408,7 @@ set_global_pq_switch_hidl(GBinderClient* client,
     GBinderReader reader;
     GBinderRemoteReply* reply;
 
-    // setGlobalPQSwitch
+    /* setGlobalPQSwitch */
     gbinder_local_request_init_writer(req, &writer);
     gbinder_writer_append_int32(&writer, mode);
     reply = gbinder_client_transact_sync_reply(client, SET_GLOBAL_PQ_SWITCH, req, &status);
@@ -1437,7 +1437,7 @@ set_global_pq_switch_hidl(GBinderClient* client,
 }
 
 int
-get_global_pq_switch_hidl(GBinderClient* client)
+pq_get_global_pq_switch_hidl(GBinderClient* client)
 {
     gint status = 0, retval = 0, switch_value = 0;
     GBinderLocalRequest* req = gbinder_client_new_request(client);
@@ -1445,7 +1445,7 @@ get_global_pq_switch_hidl(GBinderClient* client)
     GBinderReader reader;
     GBinderRemoteReply* reply;
 
-    // getGlobalPQSwitch
+    /* getGlobalPQSwitch */
     gbinder_local_request_init_writer(req, &writer);
     reply = gbinder_client_transact_sync_reply(client, GET_GLOBAL_PQ_SWITCH, req, &status);
 
@@ -1472,9 +1472,9 @@ get_global_pq_switch_hidl(GBinderClient* client)
 }
 
 int
-set_global_pq_strength_hidl(GBinderClient* client,
-                            const int strength,
-                            GSettings *settings)
+pq_set_global_pq_strength_hidl(GBinderClient* client,
+                               const int strength,
+                               GSettings *settings)
 {
     gint status = 0, retval = 0;
     GBinderLocalRequest* req = gbinder_client_new_request(client);
@@ -1482,7 +1482,7 @@ set_global_pq_strength_hidl(GBinderClient* client,
     GBinderReader reader;
     GBinderRemoteReply* reply;
 
-    // setGlobalPQStrength
+    /* setGlobalPQStrength */
     gbinder_local_request_init_writer(req, &writer);
     gbinder_writer_append_int32(&writer, strength);
     reply = gbinder_client_transact_sync_reply(client, SET_GLOBAL_PQ_STRENGTH, req, &status);
@@ -1511,7 +1511,7 @@ set_global_pq_strength_hidl(GBinderClient* client,
 }
 
 int
-get_global_pq_strength_hidl(GBinderClient* client)
+pq_get_global_pq_strength_hidl(GBinderClient* client)
 {
     gint status = 0, retval = 0, strength = 0;
     GBinderLocalRequest* req = gbinder_client_new_request(client);
@@ -1519,7 +1519,7 @@ get_global_pq_strength_hidl(GBinderClient* client)
     GBinderReader reader;
     GBinderRemoteReply* reply;
 
-    // getGlobalPQStrength
+    /* getGlobalPQStrength */
     gbinder_local_request_init_writer(req, &writer);
     reply = gbinder_client_transact_sync_reply(client, GET_GLOBAL_PQ_STRENGTH, req, &status);
 
@@ -1546,8 +1546,8 @@ get_global_pq_strength_hidl(GBinderClient* client)
 }
 
 int
-set_global_pq_stable_status_hidl(GBinderClient* client,
-                                 const int stable)
+pq_set_global_pq_stable_status_hidl(GBinderClient* client,
+                                    const int stable)
 {
     gint status = 0, retval = 0;
     GBinderLocalRequest* req = gbinder_client_new_request(client);
@@ -1555,7 +1555,7 @@ set_global_pq_stable_status_hidl(GBinderClient* client,
     GBinderReader reader;
     GBinderRemoteReply* reply;
 
-    // setGlobalPQStableStatus
+    /* setGlobalPQStableStatus */
     gbinder_local_request_init_writer(req, &writer);
     gbinder_writer_append_int32(&writer, stable);
     reply = gbinder_client_transact_sync_reply(client, SET_GLOBAL_PQ_STABLE_STATUS, req, &status);
@@ -1579,7 +1579,7 @@ set_global_pq_stable_status_hidl(GBinderClient* client,
 }
 
 int
-get_global_pq_stable_status_hidl(GBinderClient* client)
+pq_get_global_pq_stable_status_hidl(GBinderClient* client)
 {
     gint status = 0, retval = 0, stable = 0;
     GBinderLocalRequest* req = gbinder_client_new_request(client);
@@ -1587,7 +1587,7 @@ get_global_pq_stable_status_hidl(GBinderClient* client)
     GBinderReader reader;
     GBinderRemoteReply* reply;
 
-    // getGlobalPQStableStatus
+    /* getGlobalPQStableStatus */
     gbinder_local_request_init_writer(req, &writer);
     reply = gbinder_client_transact_sync_reply(client, GET_GLOBAL_PQ_STABLE_STATUS, req, &status);
 
@@ -1614,7 +1614,7 @@ get_global_pq_stable_status_hidl(GBinderClient* client)
 }
 
 PQContext *
-init_pq_hidl(void)
+pq_init_hidl(void)
 {
     PQContext* ctx = malloc(sizeof(PQContext));
     if (!ctx) return NULL;
@@ -1650,7 +1650,7 @@ init_pq_hidl(void)
 }
 
 void
-cleanup_pq_hidl(PQContext* ctx)
+pq_cleanup_hidl(PQContext* ctx)
 {
     if (!ctx)
         return;
@@ -1664,7 +1664,7 @@ cleanup_pq_hidl(PQContext* ctx)
 }
 
 int
-run_pq_hidl(const int func,
+pq_run_hidl(const int func,
             const int mode)
 {
     int retval = 0;
@@ -1691,45 +1691,45 @@ run_pq_hidl(const int func,
     GSettings *settings = schema ? g_settings_new("io.furios.pq") : NULL;
 
     if (func == 1)
-        set_pq_mode_hidl(client, mode, 5, settings);
+        pq_set_pq_mode_hidl(client, mode, 5, settings);
     else if (func == 2)
-        enable_blue_light_hidl(client, mode, 5, settings);
+        pq_enable_blue_light_hidl(client, mode, 5, settings);
     else if (func == 3)
-        set_blue_light_strength_hidl(client, mode, 5, settings);
+        pq_set_blue_light_strength_hidl(client, mode, 5, settings);
     else if (func == 4)
-        enable_chameleon_hidl(client, mode, 5, settings);
+        pq_enable_chameleon_hidl(client, mode, 5, settings);
     else if (func == 5)
-        set_chameleon_strength_hidl(client, mode, 5, settings);
+        pq_set_chameleon_strength_hidl(client, mode, 5, settings);
     else if (func == 6)
-        set_gamma_index_hidl(client, mode, 5, settings);
+        pq_set_gamma_index_hidl(client, mode, 5, settings);
     else if (func == 7)
-        set_feature_display_color_hidl(client, mode, settings);
+        pq_set_feature_display_color_hidl(client, mode, settings);
     else if (func == 8)
-        set_feature_content_color_hidl(client, mode, settings);
+        pq_set_feature_content_color_hidl(client, mode, settings);
     else if (func == 9)
-        set_feature_content_color_video_hidl(client, mode, settings);
+        pq_set_feature_content_color_video_hidl(client, mode, settings);
     else if (func == 10)
-        set_feature_sharpness_hidl(client, mode, settings);
+        pq_set_feature_sharpness_hidl(client, mode, settings);
     else if (func == 11)
-        set_feature_dynamic_contrast_hidl(client, mode, settings);
+        pq_set_feature_dynamic_contrast_hidl(client, mode, settings);
     else if (func == 12)
-        set_feature_dynamic_sharpness_hidl(client, mode, settings);
+        pq_set_feature_dynamic_sharpness_hidl(client, mode, settings);
     else if (func == 13)
-        set_feature_display_ccorr_hidl(client, mode, settings);
+        pq_set_feature_display_ccorr_hidl(client, mode, settings);
     else if (func == 14)
-        set_feature_display_gamma_hidl(client, mode, settings);
+        pq_set_feature_display_gamma_hidl(client, mode, settings);
     else if (func == 15)
-        set_feature_display_over_drive_hidl(client, mode, settings);
+        pq_set_feature_display_over_drive_hidl(client, mode, settings);
     else if (func == 16)
-        set_feature_iso_adaptive_sharpness_hidl(client, mode, settings);
+        pq_set_feature_iso_adaptive_sharpness_hidl(client, mode, settings);
     else if (func == 17)
-        set_feature_ultra_resolution_hidl(client, mode, settings);
+        pq_set_feature_ultra_resolution_hidl(client, mode, settings);
     else if (func == 18)
-        set_feature_video_hdr_hidl(client, mode, settings);
+        pq_set_feature_video_hdr_hidl(client, mode, settings);
     else if (func == 19)
-        set_global_pq_switch_hidl(client, mode, settings);
+        pq_set_global_pq_switch_hidl(client, mode, settings);
     else if (func == 20)
-        set_global_pq_strength_hidl(client, mode, settings);
+        pq_set_global_pq_strength_hidl(client, mode, settings);
     else
         retval = 1;
 
