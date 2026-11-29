@@ -3,11 +3,11 @@ Upstream-Name: libpq
 Source: https://github.com/furilabs/libpq.git
 
 Files: *
-Copyright: 2026 Bardia Moshiri <fakeshell@bardia.tech>
+Copyright: 2026 Bardia Moshiri <bardia@furilabs.com>
 License: GPLv3
 
 Files: debian/*
-Copyright: 2026 Bardia Moshiri <fakeshell@bardia.tech>
+Copyright: 2026 Bardia Moshiri <bardia@furilabs.com>
 License: BSD-3-clause
 
 License: BSD-3-clause

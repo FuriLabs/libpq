@@ -1,7 +1,6 @@
 /*
- * Copyright (C) 2025 Bardia Moshiri
  * SPDX-License-Identifier: GPL-3.0+
- * Author: Bardia Moshiri <fakeshell@bardia.tech>
+ * Copyright (C) 2026 Bardia Moshiri <bardia@furilabs.com>
  */
 
 #include <gio/gio.h>
