@@ -35,9 +35,8 @@ pq_set_color_region_hidl(GBinderClient* client,
     gbinder_reader_read_int32(&reader, &status);
     if (status == 0) {
         gbinder_reader_read_int32(&reader, &retval);
-        if (retval != 0) {
+        if (retval != 0)
             g_debug("setColorRegion failed, PQ returned the value %d", retval);
-        }
     } else {
         retval = status;
         g_debug("Failed to call setColorRegion, transaction failed with status %d", status);
@@ -71,9 +70,8 @@ pq_set_pq_mode_hidl(GBinderClient* client,
     gbinder_reader_read_int32(&reader, &status);
     if (status == 0) {
         gbinder_reader_read_int32(&reader, &retval);
-        if (retval != 0) {
+        if (retval != 0)
             g_debug("setPQMode failed, PQ returned the value %d", retval);
-        }
     } else {
         retval = status;
         g_debug("Failed to call setPQMode, transaction failed with status %d", status);
@@ -109,9 +107,8 @@ pq_set_tdshp_flag(GBinderClient* client,
     gbinder_reader_read_int32(&reader, &status);
     if (status == 0) {
         gbinder_reader_read_int32(&reader, &retval);
-        if (retval != 0) {
+        if (retval != 0)
             g_debug("setTDSHPFlag failed, PQ returned the value %d", retval);
-        }
     } else {
         retval = status;
         g_debug("Failed to call setTDSHPFlag, transaction failed with status %d", status);
@@ -186,9 +183,8 @@ pq_set_pq_index_hidl(GBinderClient* client,
     gbinder_reader_read_int32(&reader, &status);
     if (status == 0) {
         gbinder_reader_read_int32(&reader, &retval);
-        if (retval != 0) {
+        if (retval != 0)
             g_debug("setPQIndex failed, PQ returned the value %d", retval);
-        }
     } else {
         retval = status;
         g_debug("Failed to call setPQIndex, transaction failed with status %d", status);
@@ -221,9 +217,8 @@ pq_set_disp_scenario(GBinderClient* client,
     gbinder_reader_read_int32(&reader, &status);
     if (status == 0) {
         gbinder_reader_read_int32(&reader, &retval);
-        if (retval != 0) {
+        if (retval != 0)
             g_debug("setDISPScenario failed, PQ returned the value %d", retval);
-        }
     } else {
         retval = status;
         g_debug("Failed to call setDISPScenario, transaction failed with status %d", status);
@@ -256,9 +251,8 @@ pq_set_feature_display_color_hidl(GBinderClient* client,
     gbinder_reader_read_int32(&reader, &status);
     if (status == 0) {
         gbinder_reader_read_int32(&reader, &retval);
-        if (retval != 0) {
+        if (retval != 0)
             g_debug("setFeatureSwitch display color failed, PQ returned the value %d", retval);
-        }
     } else {
         retval = status;
         g_debug("Failed to call setFeatureSwitch display color, transaction failed with status %d", status);
@@ -296,9 +290,8 @@ pq_set_feature_content_color_hidl(GBinderClient* client,
     gbinder_reader_read_int32(&reader, &status);
     if (status == 0) {
         gbinder_reader_read_int32(&reader, &retval);
-        if (retval != 0) {
+        if (retval != 0)
             g_debug("setFeatureSwitch content color failed, PQ returned the value %d", retval);
-        }
     } else {
         retval = status;
         g_debug("Failed to call setFeatureSwitch content color, transaction failed with status %d", status);
@@ -336,9 +329,8 @@ pq_set_feature_content_color_video_hidl(GBinderClient* client,
     gbinder_reader_read_int32(&reader, &status);
     if (status == 0) {
         gbinder_reader_read_int32(&reader, &retval);
-        if (retval != 0) {
+        if (retval != 0)
             g_debug("setFeatureSwitch content color video failed, PQ returned the value %d", retval);
-        }
     } else {
         retval = status;
         g_debug("Failed to call setFeatureSwitch content color video, transaction failed with status %d", status);
@@ -376,9 +368,8 @@ pq_set_feature_sharpness_hidl(GBinderClient* client,
     gbinder_reader_read_int32(&reader, &status);
     if (status == 0) {
         gbinder_reader_read_int32(&reader, &retval);
-        if (retval != 0) {
+        if (retval != 0)
             g_debug("setFeatureSwitch sharpness failed, PQ returned the value %d", retval);
-        }
     } else {
         retval = status;
         g_debug("Failed to call setFeatureSwitch sharpness, transaction failed with status %d", status);
@@ -416,9 +407,8 @@ pq_set_feature_dynamic_contrast_hidl(GBinderClient* client,
     gbinder_reader_read_int32(&reader, &status);
     if (status == 0) {
         gbinder_reader_read_int32(&reader, &retval);
-        if (retval != 0) {
+        if (retval != 0)
             g_debug("setFeatureSwitch dynamic contrast failed, PQ returned the value %d", retval);
-        }
     } else {
         retval = status;
         g_debug("Failed to call setFeatureSwitch dynamic contrast, transaction failed with status %d", status);
@@ -456,9 +446,8 @@ pq_set_feature_dynamic_sharpness_hidl(GBinderClient* client,
     gbinder_reader_read_int32(&reader, &status);
     if (status == 0) {
         gbinder_reader_read_int32(&reader, &retval);
-        if (retval != 0) {
+        if (retval != 0)
             g_debug("setFeatureSwitch dynamic sharpness failed, PQ returned the value %d", retval);
-        }
     } else {
         retval = status;
         g_debug("Failed to call setFeatureSwitch dynamic sharpness, transaction failed with status %d", status);
@@ -496,9 +485,8 @@ pq_set_feature_display_ccorr_hidl(GBinderClient* client,
     gbinder_reader_read_int32(&reader, &status);
     if (status == 0) {
         gbinder_reader_read_int32(&reader, &retval);
-        if (retval != 0) {
+        if (retval != 0)
             g_debug("setFeatureSwitch display ccorr failed, PQ returned the value %d", retval);
-        }
     } else {
         retval = status;
         g_debug("Failed to call setFeatureSwitch display ccorr , transaction failed with status %d", status);
@@ -536,9 +524,8 @@ pq_set_feature_display_gamma_hidl(GBinderClient* client,
     gbinder_reader_read_int32(&reader, &status);
     if (status == 0) {
         gbinder_reader_read_int32(&reader, &retval);
-        if (retval != 0) {
+        if (retval != 0)
             g_debug("setFeatureSwitch display gamma failed, PQ returned the value %d", retval);
-        }
     } else {
         retval = status;
         g_debug("Failed to call setFeatureSwitch display gamma, transaction failed with status %d", status);
@@ -576,9 +563,8 @@ pq_set_feature_display_over_drive_hidl(GBinderClient* client,
     gbinder_reader_read_int32(&reader, &status);
     if (status == 0) {
         gbinder_reader_read_int32(&reader, &retval);
-        if (retval != 0) {
+        if (retval != 0)
             g_debug("setFeatureSwitch display over drive failed, PQ returned the value %d", retval);
-        }
     } else {
         retval = status;
         g_debug("Failed to call setFeatureSwitch display over drive, transaction failed with status %d", status);
@@ -616,9 +602,8 @@ pq_set_feature_iso_adaptive_sharpness_hidl(GBinderClient* client,
     gbinder_reader_read_int32(&reader, &status);
     if (status == 0) {
         gbinder_reader_read_int32(&reader, &retval);
-        if (retval != 0) {
+        if (retval != 0)
             g_debug("setFeatureSwitch iso adaptive sharpness failed, PQ returned the value %d", retval);
-        }
     } else {
         retval = status;
         g_debug("Failed to call setFeatureSwitch iso adaptive sharpness, transaction failed with status %d", status);
@@ -656,9 +641,8 @@ pq_set_feature_ultra_resolution_hidl(GBinderClient* client,
     gbinder_reader_read_int32(&reader, &status);
     if (status == 0) {
         gbinder_reader_read_int32(&reader, &retval);
-        if (retval != 0) {
+        if (retval != 0)
             g_debug("setFeatureSwitch ultra resolution failed, PQ returned the value %d", retval);
-        }
     } else {
         retval = status;
         g_debug("Failed to call setFeatureSwitch ultra resolution, transaction failed with status %d", status);
@@ -696,9 +680,8 @@ pq_set_feature_video_hdr_hidl(GBinderClient* client,
     gbinder_reader_read_int32(&reader, &status);
     if (status == 0) {
         gbinder_reader_read_int32(&reader, &retval);
-        if (retval != 0) {
+        if (retval != 0)
             g_debug("setFeatureSwitch video hdr failed, PQ returned the value %d", retval);
-        }
     } else {
         retval = status;
         g_debug("Failed to call setFeatureSwitch video hdr, transaction failed with status %d", status);
@@ -774,9 +757,8 @@ pq_enable_blue_light_hidl(GBinderClient* client,
     gbinder_reader_read_int32(&reader, &status);
     if (status == 0) {
         gbinder_reader_read_int32(&reader, &retval);
-        if (retval != 0) {
+        if (retval != 0)
             g_debug("enableBlueLight failed, PQ returned the value %d", retval);
-        }
     } else {
         retval = status;
         g_debug("Failed to call enableBlueLight, transaction failed with status %d", status);
@@ -850,9 +832,8 @@ pq_set_blue_light_strength_hidl(GBinderClient* client,
     gbinder_reader_read_int32(&reader, &status);
     if (status == 0) {
         gbinder_reader_read_int32(&reader, &retval);
-        if (retval != 0) {
+        if (retval != 0)
             g_debug("setBlueLightStrength failed, PQ returned the value %d", retval);
-        }
     } else {
         retval = status;
         g_debug("Failed to call setBlueLightStrength, transaction failed with status %d", status);
@@ -926,9 +907,8 @@ pq_enable_chameleon_hidl(GBinderClient* client,
     gbinder_reader_read_int32(&reader, &status);
     if (status == 0) {
         gbinder_reader_read_int32(&reader, &retval);
-        if (retval != 0) {
+        if (retval != 0)
             g_debug("enableChameleon failed, PQ returned the value %d", retval);
-        }
     } else {
         retval = status;
         g_debug("Failed to call enableChameleon, transaction failed with status %d", status);
@@ -1003,9 +983,8 @@ pq_set_chameleon_strength_hidl(GBinderClient* client,
     gbinder_reader_read_int32(&reader, &status);
     if (status == 0) {
         gbinder_reader_read_int32(&reader, &retval);
-        if (retval != 0) {
+        if (retval != 0)
             g_debug("setChameleonStrength failed, PQ returned the value %d", retval);
-        }
     } else {
         retval = status;
         g_debug("Failed to call setChameleonStrength, transaction failed with status %d", status);
@@ -1234,9 +1213,8 @@ pq_set_gamma_index_hidl(GBinderClient* client,
     gbinder_reader_read_int32(&reader, &status);
     if (status == 0) {
         gbinder_reader_read_int32(&reader, &retval);
-        if (retval != 0) {
+        if (retval != 0)
             g_debug("setGammaIndex failed, PQ returned the value %d", retval);
-        }
     } else {
         retval = status;
         g_debug("Failed to call setGammaIndex, transaction failed with status %d", status);
@@ -1307,9 +1285,8 @@ pq_set_external_panel_nits_hidl(GBinderClient* client,
     gbinder_reader_read_int32(&reader, &status);
     if (status == 0) {
         gbinder_reader_read_int32(&reader, &retval);
-        if (retval != 0) {
+        if (retval != 0)
             g_debug("setExternalPanelNits failed, PQ returned the value %d", retval);
-        }
     } else {
         retval = status;
         g_debug("Failed to call setExternalPanelNits, transaction failed with status %d", status);
@@ -1416,9 +1393,8 @@ pq_set_global_pq_switch_hidl(GBinderClient* client,
     gbinder_reader_read_int32(&reader, &status);
     if (status == 0) {
         gbinder_reader_read_int32(&reader, &retval);
-        if (retval != 0) {
+        if (retval != 0)
             g_debug("setGlobalPQSwitch failed, PQ returned the value %d", retval);
-        }
     } else {
         retval = status;
         g_debug("Failed to call setGlobalPQSwitch, transaction failed with status %d", status);
@@ -1490,9 +1466,8 @@ pq_set_global_pq_strength_hidl(GBinderClient* client,
     gbinder_reader_read_int32(&reader, &status);
     if (status == 0) {
         gbinder_reader_read_int32(&reader, &retval);
-        if (retval != 0) {
+        if (retval != 0)
             g_debug("setGlobalPQStrength failed, PQ returned the value %d", retval);
-        }
     } else {
         retval = status;
         g_debug("Failed to call setGlobalPQStrength, transaction failed with status %d", status);
@@ -1563,9 +1538,8 @@ pq_set_global_pq_stable_status_hidl(GBinderClient* client,
     gbinder_reader_read_int32(&reader, &status);
     if (status == 0) {
         gbinder_reader_read_int32(&reader, &retval);
-        if (retval != 0) {
+        if (retval != 0)
             g_debug("setGlobalPQStableStatus failed, PQ returned the value %d", retval);
-        }
     } else {
         retval = status;
         g_debug("Failed to call setGlobalPQStableStatus, transaction failed with status %d", status);
@@ -1615,33 +1589,28 @@ pq_get_global_pq_stable_status_hidl(GBinderClient* client)
 PQContext *
 pq_init_hidl(void)
 {
-    PQContext* ctx = malloc(sizeof(PQContext));
-    if (!ctx) return NULL;
-
-    ctx->sm = NULL;
-    ctx->remote = NULL;
-    ctx->client = NULL;
+    PQContext *ctx = calloc(1, sizeof(PQContext));
+    if (!ctx)
+        return NULL;
 
     ctx->sm = gbinder_servicemanager_new("/dev/hwbinder");
     if (!ctx->sm) {
-        free(ctx);
+        pq_cleanup_hidl(ctx);
         return NULL;
     }
 
-    ctx->remote = gbinder_servicemanager_get_service_sync(ctx->sm,
-        "vendor.mediatek.hardware.pq@2.0::IPictureQuality/default", NULL);
+    ctx->remote = gbinder_remote_object_ref(gbinder_servicemanager_get_service_sync(ctx->sm,
+                                                                                    "vendor.mediatek.hardware.pq@2.0::IPictureQuality/default",
+                                                                                    NULL));
     if (!ctx->remote) {
-        gbinder_servicemanager_unref(ctx->sm);
-        free(ctx);
+        pq_cleanup_hidl(ctx);
         return NULL;
     }
 
     ctx->client = gbinder_client_new(ctx->remote,
-        "vendor.mediatek.hardware.pq@2.0::IPictureQuality");
+                                     "vendor.mediatek.hardware.pq@2.0::IPictureQuality");
     if (!ctx->client) {
-        gbinder_remote_object_unref(ctx->remote);
-        gbinder_servicemanager_unref(ctx->sm);
-        free(ctx);
+        pq_cleanup_hidl(ctx);
         return NULL;
     }
 
@@ -1649,15 +1618,19 @@ pq_init_hidl(void)
 }
 
 void
-pq_cleanup_hidl(PQContext* ctx)
+pq_cleanup_hidl(PQContext *ctx)
 {
     if (!ctx)
         return;
+
     if (ctx->client)
         gbinder_client_unref(ctx->client);
+
     if (ctx->remote)
         gbinder_remote_object_unref(ctx->remote);
+
     if (ctx->sm)
         gbinder_servicemanager_unref(ctx->sm);
+
     free(ctx);
 }
