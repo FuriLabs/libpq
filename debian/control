@@ -1,4 +1,4 @@
-Source: pqadapter
+Source: libpq
 Maintainer: Bardia Moshiri <fakeshell@bardia.tech>
 Section: libs
 Priority: optional
@@ -10,29 +10,29 @@ Build-Depends: debhelper-compat (= 13),
                libasound2-dev,
                libandroid-properties-dev,
 Standards-Version: 4.7.2
-Vcs-Browser: https://github.com/furilabs/pqadapter
-Vcs-Git: https://github.com/furilabs/pqadapter.git
+Vcs-Browser: https://github.com/furilabs/libpq
+Vcs-Git: https://github.com/furilabs/libpq.git
 
 Package: libpq
 Architecture: any
 Conflicts: pq-gsettings
 Depends: ${misc:Depends}, ${shlibs:Depends},
 Description: libpq
- PQ wrapper shared object
+ MediaTek Picture Quality shared object
 
 Package: libpq-dev
 Architecture: any
 Depends: ${misc:Depends},
           libpq (= ${binary:Version}),
 Description: libpq-dev
- PQ wrapper development headers
+ MediaTek Picture Quality development headers
 
 Package: pqcli
 Architecture: any
 Depends: ${misc:Depends}, ${shlibs:Depends},
           libpq (= ${binary:Version}),
 Description: pqcli
- A binary to tweak mediatek PQ functions
+ A cli tool to tweak MediaTek Picture Quality
 
 Package: gsd-adapter
 Architecture: any
@@ -47,9 +47,4 @@ Architecture: any
 Depends: ${misc:Depends}, ${shlibs:Depends},
           libpq (= ${binary:Version}),
 Description: pqdbus
- PQ wrapper session dbus service
-
-Package: pq-gsettings
-Architecture: any
-Depends: ${misc:Depends},
-Description: pq gsettings schema (this is a transitional package)
+ MediaTek Picture Quality D-Bus service
