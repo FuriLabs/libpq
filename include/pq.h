@@ -628,15 +628,4 @@ pq_set_global_pq_stable_status_hidl(GBinderClient* client,
 int
 pq_get_global_pq_stable_status_hidl(GBinderClient* client);
 
-/**
- * Run a PQ HIDL command
- *
- * @param func Function ID from PQFunctions enum
- * @param mode Mode value for the selected function
- * @return 0 on success, 1 on failure
- */
-int
-pq_run_hidl(const int func,
-           const int mode);
-
 #endif /* PQ_H */
